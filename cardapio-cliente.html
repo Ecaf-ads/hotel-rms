@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Cardápio — Grand Suite Hotel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0d;color:#F5F0E8;min-height:100vh;overflow-x:hidden;padding-bottom:76px;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:58px;background:#111;border-bottom:1px solid rgba(201,168,76,.2);position:sticky;top:0;z-index:50;}
+.tb-logo{display:flex;align-items:center;gap:9px;}
+.tb-ic{width:32px;height:32px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#000;flex-shrink:0;}
+.tb-name{font-size:13px;font-weight:700;}.tb-sub{font-size:9px;color:#C9A84C;letter-spacing:1px;text-transform:uppercase;}
+.tb-room{display:flex;align-items:center;gap:6px;background:#1e1e1e;border:1.5px solid #C9A84C;border-radius:22px;padding:7px 12px;min-width:100px;}
+.tb-room-lbl{font-size:10px;color:#A89B7E;flex-shrink:0;}
+.tb-room input{background:none;border:none;outline:none;color:#C9A84C;font-weight:700;font-size:14px;font-family:inherit;width:46px;}
+.tb-room input::placeholder{color:#4a3e2e;font-size:12px;font-weight:400;}
+.page{display:none;}.page.on{display:block;}
+.hero{padding:20px 16px 14px;background:#111;border-bottom:1px solid rgba(201,168,76,.08);}
+.hero-tag{display:block;font-size:9px;color:#C9A84C;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.hero h1{font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.2;margin-bottom:3px;}
+.hero p{font-size:12px;color:#A89B7E;line-height:1.5;}
+.hero-bar{width:32px;height:2px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin-top:10px;}
+.cats-row{display:flex;gap:7px;padding:11px 14px;overflow-x:scroll;-webkit-overflow-scrolling:touch;background:#111;border-bottom:1px solid rgba(201,168,76,.08);}
+.cats-row::-webkit-scrollbar{display:none;}
+.cat-btn{flex-shrink:0;padding:7px 14px;border-radius:100px;border:1px solid rgba(201,168,76,.2);color:#A89B7E;font-size:12px;font-weight:500;white-space:nowrap;background:none;font-family:inherit;}
+.cat-btn.sel{background:#C9A84C;color:#000;border-color:#C9A84C;}
+.items-grid{padding:12px 12px 20px;display:flex;flex-direction:column;gap:10px;}
+.icard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:14px;overflow:hidden;display:flex;flex-direction:row;min-height:100px;}
+.icard.unavail{opacity:.45;}
+.icard-emoji{width:90px;min-width:90px;background:#1c1c1c;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative;flex-shrink:0;}
+.icard-body{flex:1;padding:12px 12px 10px;display:flex;flex-direction:column;min-width:0;}
+.icard-name{font-size:14px;font-weight:700;margin-bottom:3px;line-height:1.25;}
+.icard-desc{font-size:11px;color:#A89B7E;line-height:1.45;flex:1;margin-bottom:8px;}
+.icard-foot{display:flex;align-items:center;justify-content:space-between;}
+.icard-price{font-size:16px;font-weight:800;color:#C9A84C;}
+.icard-price em{font-size:10px;font-weight:400;font-style:normal;color:#6B5E48;margin-right:1px;}
+.add-btn{width:34px;height:34px;border-radius:50%;background:#C9A84C;display:flex;align-items:center;justify-content:center;font-size:20px;color:#000;font-weight:700;flex-shrink:0;border:none;cursor:pointer;}
+.add-btn:disabled{background:#2a2a2a;color:#4a4a4a;cursor:not-allowed;}
+.itag{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:5px;font-size:9px;font-weight:700;letter-spacing:.3px;border:1px solid;}
+.itag-pop{background:rgba(201,168,76,.15);border-color:rgba(201,168,76,.35);color:#C9A84C;}
+.itag-new{background:rgba(82,183,136,.12);border-color:rgba(82,183,136,.3);color:#52B788;}
+.itag-off{background:rgba(193,18,31,.1);border-color:rgba(193,18,31,.3);color:#e88;}
+.fab{position:fixed;bottom:68px;left:12px;right:12px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(201,168,76,.3);z-index:40;border:none;cursor:pointer;font-family:inherit;}
+.fab.hidden{display:none;}
+.fab-l{display:flex;align-items:center;gap:8px;color:#000;font-size:14px;font-weight:700;}
+.fab-cnt{background:rgba(0,0,0,.2);border-radius:20px;padding:2px 8px;font-size:12px;font-weight:800;}
+.fab-r{color:#000;font-size:16px;font-weight:800;}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:60;display:none;}
+.drawer-bg.on{display:block;}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#111;border-top:1px solid rgba(201,168,76,.2);border-radius:20px 20px 0 0;max-height:88vh;overflow-y:scroll;-webkit-overflow-scrolling:touch;padding:0 16px 40px;transform:translateY(100%);-webkit-transform:translateY(100%);transition:transform .3s ease;-webkit-transition:-webkit-transform .3s ease;}
+.drawer.on{transform:translateY(0);-webkit-transform:translateY(0);}
+.drawer-pill{width:38px;height:4px;background:#2e2e2e;border-radius:10px;margin:10px auto 14px;}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.drawer-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.drawer-cnt{background:#C9A84C;color:#000;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;}
+.drawer-close{width:30px;height:30px;border-radius:50%;background:#1e1e1e;color:#A89B7E;font-size:14px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,168,76,.15);}
+.drawer-room{font-size:11px;color:#6B5E48;margin-bottom:14px;}
+.ci{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(201,168,76,.07);}
+.ci-e{font-size:24px;width:32px;text-align:center;flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}.ci-name{font-size:13px;font-weight:600;margin-bottom:2px;}.ci-price{font-size:11px;color:#C9A84C;}
+.ci-qty{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.qbtn{width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(201,168,76,.25);background:#1e1e1e;color:#F5F0E8;font-size:15px;display:flex;align-items:center;justify-content:center;font-family:inherit;}
+.qnum{font-size:13px;font-weight:700;min-width:16px;text-align:center;}
+.dtog{display:flex;gap:8px;margin:14px 0;}
+.dopt{flex:1;padding:12px 8px;border:1.5px solid rgba(201,168,76,.2);border-radius:12px;background:#1a1a1a;text-align:center;cursor:pointer;}
+.dopt.sel{border-color:#C9A84C;background:rgba(201,168,76,.1);}
+.dopt-ic{font-size:20px;margin-bottom:3px;}.dopt-l{font-size:12px;font-weight:700;margin-bottom:1px;}.dopt-s{font-size:10px;color:#6B5E48;}
+.obs-label{display:block;font-size:11px;color:#A89B7E;margin-bottom:6px;}
+textarea.obs{width:100%;background:#1a1a1a;border:1.5px solid rgba(201,168,76,.2);border-radius:8px;padding:10px 11px;font-size:13px;color:#F5F0E8;font-family:inherit;resize:none;height:52px;outline:none;display:block;}
+textarea.obs:focus{border-color:#C9A84C;}
+.total-box{border-top:1px solid rgba(201,168,76,.15);padding-top:12px;margin-top:10px;}
+.tot-row{display:flex;justify-content:space-between;margin-bottom:6px;}
+.tot-lbl{font-size:12px;color:#A89B7E;}.tot-val{font-size:12px;font-weight:500;}
+.tot-row.big .tot-lbl{font-size:15px;font-weight:700;color:#F5F0E8;}.tot-row.big .tot-val{font-size:20px;font-weight:800;color:#C9A84C;}
+.confirm-btn{display:block;width:100%;padding:15px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:12px;color:#000;font-size:15px;font-weight:700;margin-top:14px;text-align:center;border:none;cursor:pointer;font-family:inherit;}
+.cart-empty{padding:28px 0;text-align:center;color:#4a3e2e;}.cart-empty-ic{font-size:40px;opacity:.4;margin-bottom:8px;}.cart-empty-txt{font-size:12px;line-height:1.6;}
+.track-wrap{padding:14px 14px 20px;}
+.track-input-row{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:12px;margin-bottom:14px;}
+.track-input-row span{font-size:13px;color:#A89B7E;}
+.track-input{background:none;border:none;outline:none;color:#C9A84C;font-size:14px;font-weight:700;font-family:inherit;width:80px;}
+.track-input::placeholder{color:#4a3e2e;font-weight:400;}
+.tcard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:14px;margin-bottom:10px;overflow:hidden;}
+.tcard-top{display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-bottom:1px solid rgba(201,168,76,.07);gap:8px;}
+.tcard-id{font-size:14px;font-weight:700;}.tcard-id small{font-size:11px;color:#6B5E48;font-weight:400;}
+.tcard-mode-tag{font-size:10px;padding:4px 9px;border-radius:20px;font-weight:600;background:#1e1e1e;border:1px solid rgba(201,168,76,.2);color:#C9A84C;flex-shrink:0;}
+.tcard-items{padding:10px 13px;font-size:12px;color:#A89B7E;line-height:1.8;border-bottom:1px solid rgba(201,168,76,.07);}
+.tcard-items b{color:#F5F0E8;}
+.stepper{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 10px;position:relative;}
+.stepper::before{content:'';position:absolute;top:25px;left:14%;right:14%;height:2px;background:#1e1e1e;}
+.step{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;position:relative;z-index:1;}
+.step-dot{width:28px;height:28px;border-radius:50%;background:#1e1e1e;border:2px solid #2a2a2a;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a3e2e;}
+.step.done .step-dot{background:#1a3d2e;border-color:#52B788;color:#52B788;}
+.step.cur .step-dot{background:rgba(201,168,76,.15);border-color:#C9A84C;color:#C9A84C;box-shadow:0 0 0 4px rgba(201,168,76,.15);}
+.step-lbl{font-size:9px;text-align:center;color:#4a3e2e;max-width:64px;line-height:1.3;}
+.step.done .step-lbl,.step.cur .step-lbl{color:#F5F0E8;font-weight:600;}
+.tcard-eta{margin:0 13px 13px;text-align:center;font-size:11px;color:#A89B7E;background:#0d0d0d;border-radius:8px;padding:9px;line-height:1.5;}
+.tcard-eta b{color:#C9A84C;}
+.empty-state{text-align:center;padding:50px 16px;color:#4a3e2e;}
+.empty-state-ic{font-size:46px;opacity:.3;display:block;margin-bottom:12px;}
+.empty-state-txt{font-size:13px;line-height:1.65;}
+.suc-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;}
+.suc-ov.on{display:flex;align-items:flex-end;justify-content:center;}
+.suc-box{background:#111;border-top:1px solid rgba(201,168,76,.2);border-radius:20px 20px 0 0;padding:24px 18px 40px;text-align:center;max-width:480px;width:100%;}
+.suc-ic{width:60px;height:60px;background:rgba(82,183,136,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 14px;border:2px solid rgba(82,183,136,.2);}
+.suc-title{font-size:20px;font-weight:800;margin-bottom:7px;}.suc-msg{font-size:12px;color:#A89B7E;line-height:1.6;margin-bottom:14px;}
+.suc-id{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:#C9A84C;margin-bottom:14px;}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:#25D366;border-radius:11px;padding:14px;font-size:14px;font-weight:700;color:#fff;margin-bottom:9px;border:none;cursor:pointer;font-family:inherit;}
+.suc-acts{display:flex;gap:9px;}
+.suc-track{flex:1;background:#C9A84C;border-radius:11px;padding:12px;font-size:13px;font-weight:700;color:#000;border:none;cursor:pointer;font-family:inherit;}
+.suc-close{flex:1;border:1.5px solid rgba(201,168,76,.2);border-radius:11px;padding:12px;font-size:13px;font-weight:600;color:#A89B7E;background:none;cursor:pointer;font-family:inherit;}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid rgba(201,168,76,.15);display:flex;z-index:50;}
+.bni{flex:1;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#4a3e2e;background:none;border:none;font-family:inherit;cursor:pointer;}
+.bni.on{color:#C9A84C;}.bni-ic{font-size:20px;line-height:1;display:block;}.bni-lbl{font-size:10px;font-weight:600;}
+.toasts{position:fixed;top:68px;left:12px;right:12px;z-index:90;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none;}
+.toast{background:#1a1a1a;border:1px solid rgba(201,168,76,.2);border-radius:11px;padding:10px 14px;max-width:380px;width:100%;display:flex;align-items:center;gap:9px;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+.toast.ok{border-left:3px solid #52B788;}.toast.info{border-left:3px solid #6BA9E8;}.toast.err{border-left:3px solid #e44;}
+.toast-t{font-size:12px;color:#F5F0E8;}
+/* Loading */
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:#4a3e2e;}
+.spinner{width:36px;height:36px;border:3px solid rgba(201,168,76,.15);border-top-color:#C9A84C;border-radius:50%;margin-bottom:14px;}
+.spin{animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-txt{font-size:13px;}
+@media(min-width:860px){
+  body{padding-bottom:0;}.bnav{display:none;}.fab{display:none!important;}
+  .layout{display:flex;}.main{flex:1;}
+  .drawer{position:sticky;top:58px;transform:none!important;-webkit-transform:none!important;max-height:calc(100vh - 58px);width:340px;border-radius:0;border-top:none;border-left:1px solid rgba(201,168,76,.2);overflow-y:auto;padding:16px;}
+  .drawer-bg{display:none!important;}.drawer-pill,.drawer-close{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="tb">
+  <div class="tb-logo">
+    <div class="tb-ic">✦</div>
+    <div><div class="tb-name">Grand Suite Hotel</div><div class="tb-sub">Room Service</div></div>
+  </div>
+  <div class="tb-room" onclick="document.getElementById('rinput').focus()">
+    <span class="tb-room-lbl">🏨 Quarto</span>
+    <input id="rinput" type="tel" placeholder="Nº" maxlength="5" oninput="onRoomChange(this.value)">
+  </div>
+</div>
+
+<div class="layout">
+<div class="main">
+  <div class="page on" id="p-menu">
+    <div class="hero">
+      <span class="hero-tag">Room Service 24h</span>
+      <h1>Cardápio Digital</h1>
+      <p>Peça no conforto do seu quarto</p>
+      <div class="hero-bar"></div>
+    </div>
+    <div class="cats-row" id="cats-row"></div>
+    <div class="items-grid" id="items-grid">
+      <div class="loading"><div class="spinner spin"></div><div class="loading-txt">Carregando cardápio...</div></div>
+    </div>
+  </div>
+  <div class="page" id="p-track">
+    <div class="track-wrap">
+      <div class="hero" style="border-radius:14px;margin-bottom:14px;">
+        <span class="hero-tag">Acompanhamento</span>
+        <h1 style="font-size:20px;">Meus Pedidos</h1>
+        <p>Status em tempo real</p>
+      </div>
+      <div class="track-input-row">
+        <span>🏨 Quarto</span>
+        <input class="track-input" id="t-room" type="tel" placeholder="Digite aqui" maxlength="5" oninput="onTrackRoom(this.value)">
+      </div>
+      <div id="track-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-pill"></div>
+  <div class="drawer-head">
+    <div class="drawer-title">🛒 Pedido <span class="drawer-cnt" id="dcnt">0</span></div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-room" id="drawer-room">🏨 Informe o número do quarto</div>
+  <div id="cart-content"><div class="cart-empty"><div class="cart-empty-ic">🛒</div><div class="cart-empty-txt">Adicione itens do cardápio</div></div></div>
+  <div id="cart-form" style="display:none">
+    <div class="dtog">
+      <div class="dopt sel" id="d-delivery" onclick="setMode('delivery')"><div class="dopt-ic">🛏️</div><div class="dopt-l">No quarto</div><div class="dopt-s">Entregamos</div></div>
+      <div class="dopt" id="d-pickup" onclick="setMode('pickup')"><div class="dopt-ic">🚶</div><div class="dopt-l">Retirada</div><div class="dopt-s">Buscar na cozinha</div></div>
+    </div>
+    <label class="obs-label" for="obs-ta">Observações (opcional)</label>
+    <textarea class="obs" id="obs-ta" placeholder="Ex: sem cebola, bem passado..."></textarea>
+    <div class="total-box">
+      <div class="tot-row"><span class="tot-lbl">Subtotal</span><span class="tot-val" id="t-sub">R$ 0,00</span></div>
+      <div class="tot-row"><span class="tot-lbl">Taxa serviço (10%)</span><span class="tot-val" id="t-tax">R$ 0,00</span></div>
+      <div class="tot-row big" style="margin-top:8px;padding-top:10px;border-top:1px solid rgba(201,168,76,.15)"><span class="tot-lbl">Total</span><span class="tot-val" id="t-tot">R$ 0,00</span></div>
+    </div>
+    <button class="confirm-btn" onclick="placeOrder()">🛎️ Confirmar Pedido</button>
+  </div>
+</div>
+<div class="drawer-bg" id="drawer-bg" onclick="closeDrawer()"></div>
+</div>
+
+<button class="fab hidden" id="fab" onclick="openDrawer()">
+  <div class="fab-l">🛒 Carrinho <span class="fab-cnt" id="fab-cnt">0</span></div>
+  <div class="fab-r" id="fab-tot">R$ 0,00</div>
+</button>
+
+<div class="bnav">
+  <button class="bni on" id="bn-menu" onclick="goPage('menu')"><span class="bni-ic">🛎️</span><span class="bni-lbl">Cardápio</span></button>
+  <button class="bni" id="bn-track" onclick="goPage('track')"><span class="bni-ic">📍</span><span class="bni-lbl">Pedidos</span></button>
+</div>
+
+<div class="suc-ov" id="suc-ov">
+  <div class="suc-box">
+    <div class="suc-ic">✅</div>
+    <div class="suc-title">Pedido enviado!</div>
+    <div class="suc-msg" id="suc-msg">Seu pedido foi recebido pela cozinha.</div>
+    <div class="suc-id" id="suc-id">#0001</div>
+    <button class="wa-btn" onclick="sendWA()">📲 Enviar via WhatsApp</button>
+    <div class="suc-acts">
+      <button class="suc-track" onclick="goTrack()">Ver status</button>
+      <button class="suc-close" onclick="closeSuc()">Fechar</button>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ─── SUPABASE CONFIG ─── */
+var SB_URL='https://ngxxdvyhafvisuwtlvvb.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5neHhkdnloYWZ2aXN1d3RsdnZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMjkyMDAsImV4cCI6MjA5NjYwNTIwMH0.-013oHxOAec7Dg3whGiTgg6KWdyE8_taCqWVn3Y-_HU';
+var HOTEL_SLUG='grand-suite';
+var WA='5566996369065';
+var HOTEL_NAME='Grand Suite Hotel';
+
+/* ─── ESTADO ─── */
+var hotelId=null, menu=[], orders=[], cart=[], cat='all', mode='delivery', lastOrder=null, orderCode=1;
+var CATS={all:'✨ Todos',cafe:'☕ Café',entradas:'🥗 Entradas',pratos:'🍽️ Pratos',sobremesas:'🍰 Sobremesas',bebidas:'🥂 Bebidas'};
+var SF=['pending','making','ready','done'];
+var SL={delivery:{pending:'Pedido feito',making:'Em preparo',ready:'A caminho',done:'Entregue'},pickup:{pending:'Pedido feito',making:'Em preparo',ready:'Pronto p/ retirada',done:'Retirado'}};
+var SI={pending:'📝',making:'👨‍🍳',ready_delivery:'🛵',ready_pickup:'📦',done_delivery:'✅',done_pickup:'🤝'};
+
+/* ─── SUPABASE REST ─── */
+function sbFetch(path,opts){
+  var url=SB_URL+'/rest/v1/'+path;
+  var headers={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};
+  return fetch(url,Object.assign({headers:headers},opts||{}));
+}
+function sbGet(path){return sbFetch(path,{method:'GET'});}
+function sbPost(path,body){return sbFetch(path,{method:'POST',body:JSON.stringify(body)});}
+function sbPatch(path,body){return sbFetch(path,{method:'PATCH',body:JSON.stringify(body)});}
+
+/* ─── REALTIME ─── */
+var wsConn=null;
+function connectRealtime(){
+  if(!hotelId) return;
+  try{
+    var wsUrl=SB_URL.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+SB_KEY+'&vsn=1.0.0';
+    wsConn=new WebSocket(wsUrl);
+    wsConn.onopen=function(){
+      wsConn.send(JSON.stringify({topic:'realtime:public:orders',event:'phx_join',payload:{},ref:'1'}));
+      wsConn.send(JSON.stringify({topic:'realtime:public:menu_items',event:'phx_join',payload:{},ref:'2'}));
+    };
+    wsConn.onmessage=function(e){
+      try{
+        var msg=JSON.parse(e.data);
+        if(msg.event==='postgres_changes'||msg.event==='INSERT'||msg.event==='UPDATE'){
+          var tbl=msg.payload&&msg.payload.table;
+          if(tbl==='orders'){
+            loadOrders();
+          }
+          if(tbl==='menu_items'){
+            loadMenu().then(function(){renderItems();toast('ok','📋 Cardápio atualizado');});
+          }
+        }
+      }catch(ex){}
+    };
+    wsConn.onerror=function(){};
+    wsConn.onclose=function(){setTimeout(connectRealtime,5000);};
+  }catch(ex){}
+}
+
+/* ─── NAV ─── */
+function goPage(pg){
+  document.getElementById('p-menu').className='page'+(pg==='menu'?' on':'');
+  document.getElementById('p-track').className='page'+(pg==='track'?' on':'');
+  document.getElementById('bn-menu').className='bni'+(pg==='menu'?' on':'');
+  document.getElementById('bn-track').className='bni'+(pg==='track'?' on':'');
+  closeDrawer();
+  if(pg==='track'){document.getElementById('t-room').value=getRoom();renderTrack();}
+  window.scrollTo(0,0);
+}
+
+/* ─── QUARTO ─── */
+function getRoom(){return document.getElementById('rinput').value.trim();}
+function onRoomChange(v){v=v.replace(/\D/g,'').slice(0,5);document.getElementById('rinput').value=v;document.getElementById('drawer-room').textContent=v?'🏨 Quarto '+v:'🏨 Informe o número do quarto';document.getElementById('t-room').value=v;}
+function onTrackRoom(v){v=v.replace(/\D/g,'').slice(0,5);document.getElementById('t-room').value=v;document.getElementById('rinput').value=v;renderTrack();}
+
+/* ─── CARDÁPIO ─── */
+function renderCats(){
+  var html='';var keys=Object.keys(CATS);
+  for(var i=0;i<keys.length;i++){var c=keys[i];html+='<button class="cat-btn'+(c===cat?' sel':'')+'" data-cat="'+c+'">'+CATS[c]+'</button>';}
+  var row=document.getElementById('cats-row');row.innerHTML=html;
+  var btns=row.querySelectorAll('.cat-btn');
+  for(var j=0;j<btns.length;j++){(function(btn,ck){btn.onclick=function(){cat=ck;var all=document.querySelectorAll('.cat-btn');for(var k=0;k<all.length;k++)all[k].className='cat-btn';btn.className='cat-btn sel';renderItems();};})(btns[j],btns[j].getAttribute('data-cat'));}
+}
+function renderItems(){
+  var list=cat==='all'?menu:menu.filter(function(i){return i.category===cat;});
+  if(!list.length){document.getElementById('items-grid').innerHTML='<div class="empty-state"><span class="empty-state-ic">🍽️</span><div class="empty-state-txt">Nenhum item nesta categoria.</div></div>';return;}
+  var html='';
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    var tagHtml='';
+    if(!it.available) tagHtml='<div class="itag itag-off">Indisponível</div>';
+    else if(it.tag==='popular') tagHtml='<div class="itag itag-pop">⭐ Popular</div>';
+    else if(it.tag==='new') tagHtml='<div class="itag itag-new">✨ Novo</div>';
+    html+='<div class="icard'+(it.available?'':' unavail')+'"><div class="icard-emoji">'+it.emoji+tagHtml+'</div><div class="icard-body"><div class="icard-name">'+it.name+'</div><div class="icard-desc">'+it.description+'</div><div class="icard-foot"><div class="icard-price"><em>R$</em>'+parseFloat(it.price).toFixed(2).replace('.',',')+'</div>'+(it.available?'<button class="add-btn" onclick="addToCart('+it.id+')">+</button>':'<button class="add-btn" disabled>+</button>')+'</div></div></div>';
+  }
+  document.getElementById('items-grid').innerHTML=html;
+}
+function loadMenu(){
+  return sbGet('menu_items?hotel_id=eq.'+hotelId+'&available=neq.false&order=sort_order.asc,id.asc&select=*')
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(Array.isArray(data)) menu=data;
+      renderCats();renderItems();
+    })
+    .catch(function(){});
+}
+/* carrega TUDO incluindo indisponíveis para o editor (cozinha usa outra chamada) */
+
+/* ─── CARRINHO ─── */
+function addToCart(id){
+  var it=null;for(var i=0;i<menu.length;i++){if(menu[i].id===id){it=menu[i];break;}}
+  if(!it||!it.available) return;
+  var found=false;for(var j=0;j<cart.length;j++){if(cart[j].id===id){cart[j].qty++;found=true;break;}}
+  if(!found) cart.push({id:it.id,name:it.name,emoji:it.emoji,price:parseFloat(it.price),qty:1});
+  updateCartUI();toast('',it.emoji+' '+it.name+' adicionado');
+}
+function changeQty(id,d){for(var i=0;i<cart.length;i++){if(cart[i].id===id){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);break;}}updateCartUI();}
+function setMode(m){mode=m;document.getElementById('d-delivery').className='dopt'+(m==='delivery'?' sel':'');document.getElementById('d-pickup').className='dopt'+(m==='pickup'?' sel':'');}
+function fmt(v){return 'R$ '+parseFloat(v).toFixed(2).replace('.',',');}
+function updateCartUI(){
+  var count=0,sub=0;for(var i=0;i<cart.length;i++){count+=cart[i].qty;sub+=cart[i].price*cart[i].qty;}
+  var tax=sub*.1,tot=sub+tax;
+  document.getElementById('dcnt').textContent=count;
+  document.getElementById('fab-cnt').textContent=count;
+  document.getElementById('fab-tot').textContent=fmt(tot);
+  document.getElementById('fab').className='fab'+(count>0?'':' hidden');
+  if(!cart.length){document.getElementById('cart-content').innerHTML='<div class="cart-empty"><div class="cart-empty-ic">🛒</div><div class="cart-empty-txt">Adicione itens do cardápio</div></div>';document.getElementById('cart-form').style.display='none';return;}
+  document.getElementById('cart-form').style.display='block';
+  var html='';
+  for(var j=0;j<cart.length;j++){var c=cart[j];html+='<div class="ci"><div class="ci-e">'+c.emoji+'</div><div class="ci-info"><div class="ci-name">'+c.name+'</div><div class="ci-price">'+fmt(c.price*c.qty)+'</div></div><div class="ci-qty"><button class="qbtn" onclick="changeQty('+c.id+',-1)">−</button><span class="qnum">'+c.qty+'</span><button class="qbtn" onclick="changeQty('+c.id+',1)">+</button></div></div>';}
+  document.getElementById('cart-content').innerHTML=html;
+  document.getElementById('t-sub').textContent=fmt(sub);document.getElementById('t-tax').textContent=fmt(tax);document.getElementById('t-tot').textContent=fmt(tot);
+}
+function openDrawer(){document.getElementById('drawer').classList.add('on');document.getElementById('drawer-bg').classList.add('on');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('on');document.getElementById('drawer-bg').classList.remove('on');}
+
+/* ─── PEDIDO ─── */
+function placeOrder(){
+  if(!cart.length) return;
+  var room=getRoom();
+  if(!room){toast('err','⚠️ Informe o número do quarto');closeDrawer();document.getElementById('rinput').focus();return;}
+  var sub=0;for(var i=0;i<cart.length;i++)sub+=cart[i].price*cart[i].qty;
+  var tax=sub*.1,tot=sub+tax;
+  var now=new Date();
+  var time=now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  var code=('000'+orderCode++).slice(-4);
+  var items=cart.map(function(c){return {id:c.id,name:c.name,emoji:c.emoji,price:c.price,qty:c.qty};});
+  var obs=document.getElementById('obs-ta').value.trim();
+  var body={hotel_id:hotelId,order_code:code,room:room,mode:mode,items:items,obs:obs,subtotal:sub,tax:tax,total:tot,status:'pending'};
+  sbPost('orders',body)
+    .then(function(r){return r.json();})
+    .then(function(data){
+      var saved=Array.isArray(data)?data[0]:data;
+      lastOrder=Object.assign({},saved,{sub:sub,tax:tax,tot:tot,time:time,items:items});
+      var mt=mode==='delivery'?'Entrega no quarto':'Retirada na cozinha';
+      document.getElementById('suc-id').textContent='Pedido #'+code+' · Quarto '+room+' · '+mt;
+      document.getElementById('suc-msg').textContent=mode==='delivery'?'Pedido recebido! Em breve chegará ao seu quarto.':'Pedido recebido! Avisaremos quando estiver pronto.';
+      document.getElementById('suc-ov').className='suc-ov on';
+      cart=[];document.getElementById('obs-ta').value='';updateCartUI();closeDrawer();
+    })
+    .catch(function(e){toast('err','❌ Erro ao enviar pedido. Tente novamente.');console.error(e);});
+}
+
+/* ─── WHATSAPP ─── */
+function buildWA(o){
+  var code=o.order_code||o.id;
+  var m='*'+HOTEL_NAME+' — PEDIDO #'+code+'*\n━━━━━━━━━━━━━━━━\n🏨 Quarto: '+o.room+'\n'+(o.mode==='delivery'?'🛏️ Entrega no quarto':'🚶 Retirada na cozinha')+'\n🕐 '+o.time+'\n━━━━━━━━━━━━━━━━\n*ITENS:*\n';
+  var items=o.items||[];
+  for(var i=0;i<items.length;i++)m+='• '+items[i].qty+'x '+items[i].name+' — '+fmt(items[i].price*items[i].qty)+'\n';
+  if(o.obs)m+='\n📝 Obs: '+o.obs+'\n';
+  m+='━━━━━━━━━━━━━━━━\n'+fmt(o.sub||o.subtotal)+' + taxa '+fmt(o.tax)+'\n*TOTAL: '+fmt(o.tot||o.total)+'*';
+  return m;
+}
+function sendWA(){if(!lastOrder)return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(buildWA(lastOrder)),'_blank');}
+function goTrack(){closeSuc();goPage('track');}
+function closeSuc(){document.getElementById('suc-ov').className='suc-ov';}
+
+/* ─── MEUS PEDIDOS ─── */
+function loadOrders(){
+  var room=document.getElementById('t-room').value.trim();
+  if(!room||!hotelId) return;
+  sbGet('orders?hotel_id=eq.'+hotelId+'&room=eq.'+room+'&order=created_at.desc&limit=20')
+    .then(function(r){return r.json();})
+    .then(function(data){if(Array.isArray(data)){orders=data;renderTrack();}})
+    .catch(function(){});
+}
+function renderTrack(){
+  var room=document.getElementById('t-room').value.trim();
+  var el=document.getElementById('track-list');
+  if(!room){el.innerHTML='<div class="empty-state"><span class="empty-state-ic">🏨</span><div class="empty-state-txt">Digite o número do quarto acima.</div></div>';return;}
+  var mine=orders.filter(function(o){return o.room===room;});
+  if(!mine.length){
+    loadOrders();
+    el.innerHTML='<div class="empty-state"><span class="empty-state-ic">🍽️</span><div class="empty-state-txt">Nenhum pedido para o quarto '+room+'.<br>Vá ao cardápio e peça!</div></div>';
+    return;
+  }
+  var html='';
+  for(var j=0;j<mine.length;j++){
+    var o=mine[j];
+    var ci=SF.indexOf(o.status);
+    var steps='';
+    for(var s=0;s<SF.length;s++){
+      var st=SF[s];var ic=st==='pending'?SI.pending:st==='making'?SI.making:st==='ready'?SI['ready_'+o.mode]:SI['done_'+o.mode];
+      var cls=s<ci?'done':s===ci?'cur':'';
+      steps+='<div class="step '+cls+'"><div class="step-dot">'+(s<ci?'✓':ic)+'</div><div class="step-lbl">'+SL[o.mode][st]+'</div></div>';
+    }
+    var eta=o.status==='pending'?'⏳ Aguardando cozinha...':o.status==='making'?'👨‍🍳 Sendo preparado!':o.status==='ready'?(o.mode==='delivery'?'🛵 A caminho!':'📦 Pronto! Retire na cozinha.'):(o.mode==='delivery'?'✅ Entregue. Bom apetite!':'🤝 Retirado. Bom apetite!');
+    var items=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+    var itTxt=items.map(function(i){return '<b>'+i.qty+'x</b> '+i.emoji+' '+i.name;}).join(' · ');
+    var t=new Date(o.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    html+='<div class="tcard"><div class="tcard-top"><div class="tcard-id">Pedido #'+o.order_code+' <small>· '+t+'</small></div><span class="tcard-mode-tag">'+(o.mode==='delivery'?'🛏️ Entrega':'🚶 Retirada')+'</span></div><div class="tcard-items">'+itTxt+'</div><div class="stepper">'+steps+'</div><div class="tcard-eta">'+eta+' · Total: <b>'+fmt(o.total)+'</b></div></div>';
+  }
+  el.innerHTML=html;
+}
+
+/* ─── TOASTS ─── */
+function toast(type,txt){var c=document.getElementById('toasts');var e=document.createElement('div');e.className='toast'+(type?' '+type:'');e.innerHTML='<span class="toast-t">'+txt+'</span>';c.appendChild(e);setTimeout(function(){try{c.removeChild(e);}catch(ex){}},3500);}
+
+/* ─── INIT ─── */
+function init(){
+  renderCats();
+  document.getElementById('items-grid').innerHTML='<div class="loading"><div class="spinner spin"></div><div class="loading-txt">Conectando ao servidor...</div></div>';
+  sbGet('hotels?slug=eq.'+HOTEL_SLUG+'&select=id,name,whatsapp&limit=1')
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(data&&data.length){
+        hotelId=data[0].id;
+        if(data[0].whatsapp) WA=data[0].whatsapp;
+        HOTEL_NAME=data[0].name||HOTEL_NAME;
+        return loadMenu();
+      } else {
+        document.getElementById('items-grid').innerHTML='<div class="empty-state"><span class="empty-state-ic">⚠️</span><div class="empty-state-txt">Hotel não encontrado.<br>Verifique o slug configurado.</div></div>';
+      }
+    })
+    .then(function(){if(hotelId)connectRealtime();})
+    .catch(function(e){
+      document.getElementById('items-grid').innerHTML='<div class="empty-state"><span class="empty-state-ic">📶</span><div class="empty-state-txt">Sem conexão com o servidor.<br>Verifique sua internet e recarregue.</div></div>';
+      console.error(e);
+    });
+  /* Polling de segurança a cada 10s para atualizar pedidos */
+  setInterval(function(){if(document.getElementById('p-track').className.indexOf('on')>=0)loadOrders();},10000);
+}
+
+if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(init,0);}
+else{document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});window.addEventListener('load',function(){if(!hotelId)init();});}
+</script>
+</body>
+</html>
