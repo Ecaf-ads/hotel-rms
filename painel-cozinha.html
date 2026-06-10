@@ -4,26 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Cozinha — Grand Suite Hotel</title>
+<title>Cozinha — Peca Aqui</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0d;color:#F5F0E8;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0d;color:#F5F0E8;min-height:100vh;}
 button{font-family:inherit;cursor:pointer;border:none;background:none;}
-@media print{.no-print{display:none!important;}.print-area{display:block!important;}}
-.print-area{display:none;}
+
+/* ── IMPRESSÃO — o cupom abre em popup próprio, não usa @media print aqui ── */
+#thermal-coupon { display: none; } /* nunca visível na tela normal */
 
 /* LOGIN */
 #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(201,168,76,.07),transparent 65%);padding:24px;}
-.lbox{background:#111;border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:36px 24px;width:100%;max-width:360px;text-align:center;}
-.l-ic{width:58px;height:58px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;color:#000;}
-.l-title{font-size:20px;font-weight:800;margin-bottom:4px;}.l-sub{font-size:12px;color:#A89B7E;margin-bottom:24px;}
-.l-field{margin-bottom:12px;text-align:left;}.l-field label{font-size:11px;color:#A89B7E;display:block;margin-bottom:5px;font-weight:500;}
-.l-field input{width:100%;background:#1e1e1e;border:1.5px solid rgba(201,168,76,.2);border-radius:8px;padding:12px 13px;font-size:14px;color:#F5F0E8;font-family:inherit;outline:none;}
+.lbox{background:#111;border:1px solid rgba(201,168,76,.2);border-radius:18px;padding:36px 24px;width:100%;max-width:360px;text-align:center;}
+.l-ic{width:56px;height:56px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.l-ic svg{width:28px;height:28px;fill:#000;}
+.l-title{font-size:20px;font-weight:800;margin-bottom:3px;}.l-sub{font-size:12px;color:#A89B7E;margin-bottom:24px;}
+.l-field{margin-bottom:12px;text-align:left;}.l-field label{font-size:11px;color:#A89B7E;display:block;margin-bottom:5px;font-weight:600;}
+.l-field input{width:100%;background:#1e1e1e;border:1.5px solid rgba(201,168,76,.2);border-radius:7px;padding:12px 13px;font-size:14px;color:#F5F0E8;font-family:inherit;outline:none;}
 .l-field input:focus{border-color:#C9A84C;}
 .l-btn{width:100%;padding:14px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:8px;color:#000;font-size:14px;font-weight:700;margin-top:6px;}
 .l-err{font-size:12px;color:#e66;margin-top:10px;display:none;}
-.l-hint{margin-top:16px;font-size:11px;color:#4a3e2e;background:#161616;border-radius:8px;padding:10px;line-height:1.6;}
+.l-hint{margin-top:16px;font-size:11px;color:#4a3e2e;background:#161616;border-radius:8px;padding:10px;line-height:1.6;border:1px solid rgba(201,168,76,.08);}
 .l-hint b{color:#6B5E48;}
 
 /* APP */
@@ -33,107 +35,117 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 /* TOPBAR */
 .tb{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;background:#111;border-bottom:1px solid rgba(201,168,76,.2);position:sticky;top:0;z-index:50;gap:10px;}
 .tb-logo{display:flex;align-items:center;gap:9px;flex-shrink:0;}
-.tb-ic{width:32px;height:32px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#000;}
+.tb-ic{width:32px;height:32px;background:linear-gradient(135deg,#C9A84C,#9C7A2E);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.tb-ic svg{width:16px;height:16px;fill:#000;}
 .tb-name{font-size:13px;font-weight:700;}.tb-sub{font-size:9px;color:#C9A84C;letter-spacing:1px;text-transform:uppercase;}
 .tb-r{display:flex;align-items:center;gap:8px;}
-.bell{position:relative;font-size:20px;padding:4px;display:none;cursor:pointer;}
-.bell.on{display:block;}.bell-n{position:absolute;top:-1px;right:-2px;background:#E76F51;color:#fff;border-radius:50%;width:15px;height:15px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.bell{position:relative;cursor:pointer;display:none;padding:4px;}
+.bell.on{display:block;}
+.bell-ic{width:22px;height:22px;fill:#C9A84C;}
+.bell-n{position:absolute;top:-1px;right:-2px;background:#E76F51;color:#fff;border-radius:50%;width:15px;height:15px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;}
 .clock{font-size:11px;color:#4a3e2e;font-variant-numeric:tabular-nums;}
-.logout-btn{padding:6px 11px;border-radius:7px;border:1px solid rgba(201,168,76,.2);color:#A89B7E;font-size:11px;font-weight:500;}
-.desk-nav{display:none;gap:2px;background:#1a1a1a;border-radius:10px;padding:4px;border:1px solid rgba(201,168,76,.15);}
+.logout-btn{padding:6px 11px;border-radius:6px;border:1px solid rgba(201,168,76,.2);color:#A89B7E;font-size:11px;font-weight:500;}
+.desk-nav{display:none;gap:2px;background:#1a1a1a;border-radius:9px;padding:4px;border:1px solid rgba(201,168,76,.15);}
 .dnt{padding:7px 13px;border-radius:7px;font-size:12px;font-weight:600;color:#A89B7E;border:none;background:none;font-family:inherit;white-space:nowrap;}
 .dnt.on{background:#C9A84C;color:#000;}
 
-/* VIEWS */
+/* PAGES */
 .page{display:none;}.page.on{display:block;}
 
 /* COZINHA */
 .coz-head{padding:14px 16px 10px;background:#111;border-bottom:1px solid rgba(201,168,76,.08);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 .coz-head h1{font-size:18px;font-weight:800;margin-bottom:2px;}.coz-head p{font-size:11px;color:#A89B7E;}
 .cstats{display:flex;gap:7px;}
-.cs{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:9px;padding:7px 12px;text-align:center;min-width:58px;}
+.cs{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:8px;padding:7px 12px;text-align:center;min-width:58px;}
 .cs-n{font-size:18px;font-weight:800;}.cs-n.warn{color:#E76F51;}.cs-n.gold{color:#C9A84C;}.cs-n.green{color:#52B788;}
 .cs-l{font-size:9px;color:#4a3e2e;text-transform:uppercase;letter-spacing:.5px;margin-top:1px;}
 .filter-tabs{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#111;border-bottom:1px solid rgba(201,168,76,.08);}
 .filter-tabs::-webkit-scrollbar{display:none;}
-.ftab{flex-shrink:0;padding:7px 13px;border-radius:100px;border:1px solid rgba(201,168,76,.15);color:#A89B7E;font-size:12px;font-weight:500;white-space:nowrap;background:none;font-family:inherit;}
+.ftab{flex-shrink:0;padding:7px 13px;border-radius:6px;border:1px solid rgba(201,168,76,.15);color:#A89B7E;font-size:12px;font-weight:600;white-space:nowrap;background:none;font-family:inherit;}
 .ftab.on{background:#C9A84C;color:#000;border-color:#C9A84C;}
-.ftab-n{font-size:10px;font-weight:700;opacity:.7;}
-.olist{padding:12px 12px;display:flex;flex-direction:column;gap:10px;}
+.ftab-n{font-size:10px;font-weight:700;opacity:.75;}
+.olist{padding:12px;display:flex;flex-direction:column;gap:10px;}
 @media(min-width:700px){.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start;}}
 
 /* ORDER CARD */
-.ocard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:14px;overflow:hidden;}
-.ocard.new-flash{border-color:rgba(231,111,81,.5);}
+.ocard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:12px;overflow:hidden;}
 .ocard-bar{height:3px;}
 .bar-pending{background:#E76F51;}.bar-making{background:#6BA9E8;}.bar-ready{background:#52B788;}.bar-done{background:#2a2a2a;}
-.ocard-head{display:flex;align-items:center;justify-content:space-between;padding:12px 13px 9px;gap:8px;}
-.ocard-id{font-size:15px;font-weight:800;}.ocard-id small{font-size:10px;color:#4a3e2e;font-weight:400;}
-.ocard-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
-.otag{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600;border:1px solid;}
-.otag-room{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.3);color:#C9A84C;}
-.otag-del{background:rgba(82,183,136,.1);border-color:rgba(82,183,136,.3);color:#52B788;}
-.otag-pic{background:rgba(107,169,232,.1);border-color:rgba(107,169,232,.3);color:#6BA9E8;}
-.otag-time{background:#1e1e1e;border-color:#2a2a2a;color:#A89B7E;}
-.otag-urg{background:rgba(231,111,81,.1);border-color:rgba(231,111,81,.3);color:#E76F51;}
+.ocard-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px 8px;gap:8px;}
+.ocard-id{font-size:15px;font-weight:800;color:#F5F0E8;}.ocard-id small{font-size:10px;color:#4a3e2e;font-weight:400;}
+.ocard-badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.obadge{font-size:10px;padding:3px 8px;border-radius:5px;font-weight:600;border:1px solid;white-space:nowrap;}
+.ob-room{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.25);color:#C9A84C;}
+.ob-del{background:rgba(82,183,136,.1);border-color:rgba(82,183,136,.25);color:#52B788;}
+.ob-pic{background:rgba(107,169,232,.1);border-color:rgba(107,169,232,.25);color:#6BA9E8;}
+.ob-time{background:#1e1e1e;border-color:#2a2a2a;color:#A89B7E;}
+.ob-urg{background:rgba(231,111,81,.12);border-color:rgba(231,111,81,.3);color:#E76F51;}
 .ocard-items{padding:9px 13px;border-top:1px solid rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.07);}
-.oi{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px;}
-.oi-qty{color:#C9A84C;font-weight:800;min-width:20px;font-size:13px;}
-.oi-name{flex:1;color:#F5F0E8;}
+.oi{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px;color:#F5F0E8;}
+.oi-photo{width:28px;height:28px;border-radius:4px;background:#1e1e1e;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.oi-photo img{width:100%;height:100%;object-fit:cover;}
+.oi-photo svg{width:14px;height:14px;fill:#C9A84C;opacity:.4;}
+.oi-qty{color:#C9A84C;font-weight:800;min-width:24px;font-size:14px;}
+.oi-name{flex:1;}
 .oi-price{font-size:10px;color:#4a3e2e;}
-.ocard-obs{margin:7px 13px 0;padding:8px 10px;background:#0d0d0d;border-radius:7px;font-size:11px;color:#A89B7E;border-left:2px solid #C9A84C;font-style:italic;}
-.ocard-foot{padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.ocard-obs{margin:7px 13px 0;padding:8px 10px;background:#0d0d0d;border-radius:6px;font-size:11px;color:#A89B7E;border-left:2px solid #C9A84C;font-style:italic;}
+.ocard-foot{padding:9px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
 .ocard-tot{font-size:14px;font-weight:800;color:#C9A84C;}
-.ocard-actions{display:flex;gap:6px;flex-wrap:wrap;}
-.abtn{padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;}
+.ocard-actions{display:flex;gap:6px;}
+.abtn{padding:8px 13px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap;border:none;cursor:pointer;font-family:inherit;}
 .abtn.next{background:#C9A84C;color:#000;}
-.abtn.done{background:#1e1e1e;border:1px solid rgba(201,168,76,.15);color:#4a3e2e;cursor:default;}
+.abtn.fin{background:#1e1e1e;border:1px solid rgba(201,168,76,.15);color:#4a3e2e;cursor:default;}
 .abtn.wa{background:#25D366;color:#fff;}
 .abtn.pr{background:#1e1e1e;border:1px solid rgba(201,168,76,.15);color:#A89B7E;}
 .empty{text-align:center;padding:50px 16px;color:#4a3e2e;}
-.empty-ic{font-size:44px;opacity:.28;display:block;margin-bottom:10px;}
+.empty-icon{width:44px;height:44px;margin:0 auto 12px;opacity:.22;}
+.empty-icon svg{width:44px;height:44px;fill:#C9A84C;}
 .empty-txt{font-size:13px;line-height:1.6;}
 
 /* EDITOR */
 .ed-wrap{padding:14px;}
-.ed-hero{background:#111;border:1px solid rgba(201,168,76,.1);border-radius:14px;padding:18px;margin-bottom:14px;}
-.ed-hero h2{font-size:18px;font-weight:800;margin-bottom:4px;}.ed-hero p{font-size:12px;color:#A89B7E;line-height:1.5;}
+.ed-hero{background:#111;border:1px solid rgba(201,168,76,.1);border-radius:12px;padding:16px;margin-bottom:14px;}
+.ed-hero h2{font-size:17px;font-weight:800;margin-bottom:3px;}.ed-hero p{font-size:12px;color:#A89B7E;}
 .ed-toolbar{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;}
-.etool{padding:8px 14px;border-radius:8px;border:1px solid rgba(201,168,76,.2);background:#161616;color:#A89B7E;font-size:12px;font-weight:600;font-family:inherit;}
+.etool{padding:7px 13px;border-radius:6px;border:1px solid rgba(201,168,76,.2);background:#161616;color:#A89B7E;font-size:12px;font-weight:600;font-family:inherit;}
 .etool.primary{background:#C9A84C;color:#000;border-color:#C9A84C;}
-.ed-grid{display:flex;flex-direction:column;gap:9px;}
-@media(min-width:640px){.ed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));}}
-.ecard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:12px;overflow:hidden;}
+.ed-grid{display:flex;flex-direction:column;gap:8px;}
+@media(min-width:640px){.ed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}}
+.ecard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:10px;overflow:hidden;}
 .ecard.unavail{opacity:.5;}
-.ec-top{display:flex;align-items:center;gap:11px;padding:12px 13px 9px;}
-.ec-emoji{font-size:28px;flex-shrink:0;}.ec-info{flex:1;min-width:0;}
-.ec-name{font-size:14px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.ec-meta{font-size:10px;color:#A89B7E;text-transform:uppercase;letter-spacing:.5px;}
-.ec-price{font-size:14px;font-weight:800;color:#C9A84C;flex-shrink:0;}
-.ec-acts{display:flex;gap:6px;padding:0 13px 12px;flex-wrap:wrap;}
-.ecbtn{padding:6px 11px;border-radius:7px;border:1px solid rgba(201,168,76,.15);background:#1e1e1e;color:#A89B7E;font-size:11px;font-weight:600;font-family:inherit;}
+.ec-top{display:flex;align-items:center;gap:11px;padding:11px 13px 8px;}
+/* Foto no editor */
+.ec-photo{width:48px;height:48px;border-radius:7px;background:#1e1e1e;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ec-photo img{width:100%;height:100%;object-fit:cover;}
+.ec-photo svg{width:22px;height:22px;fill:#C9A84C;opacity:.35;}
+.ec-info{flex:1;min-width:0;}
+.ec-name{font-size:13px;font-weight:700;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ec-meta{font-size:10px;color:#A89B7E;}
+.ec-price{font-size:13px;font-weight:800;color:#C9A84C;flex-shrink:0;}
+.ec-acts{display:flex;gap:6px;padding:0 13px 11px;flex-wrap:wrap;}
+.ecbtn{padding:6px 11px;border-radius:6px;border:1px solid rgba(201,168,76,.15);background:#1e1e1e;color:#A89B7E;font-size:11px;font-weight:600;font-family:inherit;}
 .ecbtn.avail-on{border-color:rgba(82,183,136,.3);background:rgba(82,183,136,.08);color:#52B788;}
 .ecbtn.avail-off{border-color:rgba(193,18,31,.25);background:rgba(193,18,31,.07);color:#e77;}
 .ecbtn.edit{border-color:rgba(201,168,76,.3);color:#C9A84C;background:rgba(201,168,76,.07);}
-.ecbtn.del{border-color:rgba(193,18,31,.25);color:#e77;background:rgba(193,18,31,.06);}
+.ecbtn.del{border-color:rgba(193,18,31,.2);color:#e77;}
 
 /* FINANCEIRO */
 .fin-wrap{padding:14px;}
-.fin-hero{background:#111;border:1px solid rgba(201,168,76,.1);border-radius:14px;padding:18px;margin-bottom:14px;}
-.fin-hero h2{font-size:18px;font-weight:800;margin-bottom:4px;}.fin-hero p{font-size:12px;color:#A89B7E;}
+.fin-hero{background:#111;border:1px solid rgba(201,168,76,.1);border-radius:12px;padding:16px;margin-bottom:14px;}
+.fin-hero h2{font-size:17px;font-weight:800;margin-bottom:3px;}.fin-hero p{font-size:12px;color:#A89B7E;}
 .fcards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px;}
 @media(min-width:600px){.fcards{grid-template-columns:repeat(4,1fr);}}
-.fcard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:11px;padding:14px;}
+.fcard{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:10px;padding:14px;}
 .fcard-l{font-size:10px;color:#A89B7E;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
-.fcard-v{font-size:20px;font-weight:800;color:#C9A84C;}.fcard-s{font-size:10px;color:#4a3e2e;margin-top:3px;}
+.fcard-v{font-size:20px;font-weight:800;color:#C9A84C;}.fcard-s{font-size:10px;color:#4a3e2e;margin-top:2px;}
 .fpills{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
 .fpill{padding:6px 12px;border-radius:100px;border:1px solid rgba(201,168,76,.15);color:#A89B7E;font-size:12px;font-weight:500;background:none;font-family:inherit;}
 .fpill.on{background:#C9A84C;color:#000;border-color:#C9A84C;}
-.ftable{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:12px;overflow:hidden;}
+.ftable{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:10px;overflow:hidden;}
 .fth{display:grid;grid-template-columns:55px 55px 1fr 70px 80px;padding:9px 13px;border-bottom:1px solid rgba(201,168,76,.15);font-size:10px;font-weight:700;color:#4a3e2e;text-transform:uppercase;letter-spacing:.5px;gap:6px;}
 .ftr{display:grid;grid-template-columns:55px 55px 1fr 70px 80px;padding:11px 13px;border-bottom:1px solid rgba(201,168,76,.07);font-size:12px;gap:6px;align-items:center;}
 .ftr:last-child{border-bottom:none;}.ftr:hover{background:#111;}
-.fst{font-size:10px;padding:3px 7px;border-radius:20px;font-weight:600;border:1px solid;display:inline-block;}
+.fst{font-size:10px;padding:3px 7px;border-radius:5px;font-weight:600;border:1px solid;display:inline-block;}
 .fst-p{color:#E76F51;border-color:rgba(231,111,81,.3);background:rgba(231,111,81,.08);}
 .fst-m{color:#6BA9E8;border-color:rgba(107,169,232,.3);background:rgba(107,169,232,.08);}
 .fst-r{color:#52B788;border-color:rgba(82,183,136,.3);background:rgba(82,183,136,.08);}
@@ -142,23 +154,30 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 /* MODAL */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;display:none;}
 .modal-bg.on{display:flex;align-items:flex-end;justify-content:center;}
-.modal{background:#111;border-top:1px solid rgba(201,168,76,.2);border-radius:20px 20px 0 0;padding:6px 18px 42px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.modal{background:#111;border-top:1px solid rgba(201,168,76,.2);border-radius:18px 18px 0 0;padding:6px 18px 44px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .modal-pill{width:38px;height:4px;background:#2e2e2e;border-radius:10px;margin:10px auto 16px;}
 .modal-title{font-size:17px;font-weight:800;margin-bottom:16px;}
-.mf{margin-bottom:12px;}.mf label{font-size:11px;color:#A89B7E;display:block;margin-bottom:5px;font-weight:500;}
-.mf input,.mf select,.mf textarea{width:100%;background:#1a1a1a;border:1.5px solid rgba(201,168,76,.2);border-radius:8px;padding:11px 12px;font-size:13px;color:#F5F0E8;font-family:inherit;outline:none;display:block;}
+.mf{margin-bottom:12px;}.mf label{font-size:11px;color:#A89B7E;display:block;margin-bottom:5px;font-weight:600;}
+.mf input,.mf select,.mf textarea{width:100%;background:#1a1a1a;border:1.5px solid rgba(201,168,76,.2);border-radius:7px;padding:11px 12px;font-size:13px;color:#F5F0E8;font-family:inherit;outline:none;display:block;}
 .mf input:focus,.mf select:focus,.mf textarea:focus{border-color:#C9A84C;}
-.mf select option{background:#1a1a1a;}.mf textarea{resize:none;height:58px;}
+.mf select option{background:#1a1a1a;}.mf textarea{resize:none;height:56px;}
 .mf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+/* Preview da foto no modal */
+.img-preview{width:100%;height:120px;background:#1a1a1a;border-radius:8px;border:1.5px dashed rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden;cursor:pointer;position:relative;}
+.img-preview img{width:100%;height:100%;object-fit:cover;}
+.img-preview-txt{font-size:12px;color:#A89B7E;text-align:center;line-height:1.6;}
+.img-preview-icon{width:28px;height:28px;fill:#C9A84C;opacity:.4;margin:0 auto 6px;display:block;}
 .modal-acts{display:flex;gap:9px;margin-top:16px;}
-.mact{flex:1;padding:13px;border-radius:9px;font-size:13px;font-weight:700;font-family:inherit;}
+.mact{flex:1;padding:13px;border-radius:8px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;}
 .mact.save{background:#C9A84C;border:none;color:#000;}.mact.cancel{background:none;border:1.5px solid rgba(201,168,76,.2);color:#A89B7E;}
 
 /* BNAV */
 .bnav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid rgba(201,168,76,.15);display:flex;z-index:40;}
 .bni{flex:1;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#4a3e2e;background:none;border:none;font-family:inherit;cursor:pointer;position:relative;}
-.bni.on{color:#C9A84C;}.bni-ic{font-size:20px;line-height:1;display:block;}.bni-lbl{font-size:10px;font-weight:600;}
-.bni .nb{position:absolute;top:7px;right:calc(50% - 18px);background:#E76F51;color:#fff;font-size:9px;font-weight:700;border-radius:20px;min-width:15px;height:15px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+.bni.on{color:#C9A84C;}
+.bni-icon{width:22px;height:22px;}.bni-icon svg{width:22px;height:22px;fill:currentColor;}
+.bni-lbl{font-size:10px;font-weight:600;}
+.bni .nb{position:absolute;top:7px;right:calc(50% - 19px);background:#E76F51;color:#fff;font-size:9px;font-weight:700;border-radius:20px;min-width:15px;height:15px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
 
 /* TOASTS */
 .toasts{position:fixed;top:66px;left:12px;right:12px;z-index:90;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none;}
@@ -176,29 +195,35 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 <!-- LOGIN -->
 <div id="login-screen">
   <div class="lbox">
-    <div class="l-ic">🍳</div>
+    <div class="l-ic"><svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg></div>
     <div class="l-title">Painel da Cozinha</div>
-    <div class="l-sub">Grand Suite Hotel — Acesso restrito</div>
-    <div class="l-field"><label>Usuário</label><input type="text" id="l-user" placeholder="cozinha" autocomplete="username"></div>
+    <div class="l-sub">Peca Aqui — Acesso restrito</div>
+    <div class="l-field"><label>Usuario</label><input type="text" id="l-user" placeholder="cozinha" autocomplete="username"></div>
     <div class="l-field"><label>Senha</label><input type="password" id="l-pass" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
-    <button class="l-btn" onclick="doLogin()">Entrar →</button>
-    <div class="l-err" id="l-err">Usuário ou senha incorretos.</div>
-    <div class="l-hint">Cozinha: <b>cozinha</b> / <b>hotel123</b><br>Admin: <b>admin</b> / <b>grand2024</b></div>
+    <button class="l-btn" onclick="doLogin()">Entrar</button>
+    <div class="l-err" id="l-err">Usuario ou senha incorretos.</div>
+    <div class="l-hint">Cozinha: <b>cozinha</b> / <b>cozinha123</b><br>Admin: <b>admin</b> / <b>admin2024</b></div>
   </div>
 </div>
 
 <!-- APP -->
 <div id="app">
   <div class="tb no-print">
-    <div class="tb-logo"><div class="tb-ic">🍳</div><div><div class="tb-name">Painel Cozinha</div><div class="tb-sub">Grand Suite Hotel</div></div></div>
+    <div class="tb-logo">
+      <div class="tb-ic"><svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg></div>
+      <div><div class="tb-name">Painel Cozinha</div><div class="tb-sub">Peca Aqui</div></div>
+    </div>
     <div class="desk-nav">
-      <button class="dnt on" id="dnt-coz" onclick="goPage('cozinha')">🍳 Cozinha</button>
-      <button class="dnt" id="dnt-ed" onclick="goPage('cardapio')">📋 Cardápio</button>
-      <button class="dnt" id="dnt-fin" onclick="goPage('financeiro')">💰 Financeiro</button>
+      <button class="dnt on" id="dnt-coz" onclick="goPage('cozinha')">Cozinha</button>
+      <button class="dnt" id="dnt-ed" onclick="goPage('cardapio')">Cardapio</button>
+      <button class="dnt" id="dnt-fin" onclick="goPage('financeiro')">Financeiro</button>
     </div>
     <div class="tb-r">
       <span class="clock" id="clock">--:--</span>
-      <span class="bell" id="bell" onclick="goPage('cozinha')">🔔<span class="bell-n" id="bell-n">0</span></span>
+      <span class="bell" id="bell" onclick="goPage('cozinha')">
+        <svg class="bell-ic" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span class="bell-n" id="bell-n">0</span>
+      </span>
       <button class="logout-btn" onclick="doLogout()">Sair</button>
     </div>
   </div>
@@ -214,30 +239,30 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
       </div>
     </div>
     <div class="filter-tabs no-print" id="filter-tabs"></div>
-    <div class="olist" id="olist"><div class="loading"><div class="spinner spin"></div><div class="loading-txt">Carregando pedidos...</div></div></div>
+    <div class="olist" id="olist"><div class="loading"><div class="spinner spin"></div><div style="font-size:13px;margin-top:4px;">Carregando pedidos...</div></div></div>
   </div>
 
-  <!-- EDITOR CARDÁPIO -->
+  <!-- EDITOR -->
   <div class="page" id="p-cardapio">
     <div class="ed-wrap">
-      <div class="ed-hero"><h2>📋 Editor de Cardápio</h2><p>Alterações aparecem instantaneamente no app do hóspede via Supabase Realtime.</p></div>
+      <div class="ed-hero"><h2>Editor de Cardapio</h2><p>Adicione fotos, edite precos e disponibilidade. As alteracoes refletem instantaneamente no app do hospede.</p></div>
       <div class="ed-toolbar">
-        <button class="etool primary" onclick="openAdd()">＋ Novo Item</button>
+        <button class="etool primary" onclick="openAdd()">+ Novo Item</button>
         <button class="etool" onclick="filterEd('all')">Todos</button>
-        <button class="etool" onclick="filterEd('cafe')">☕ Café</button>
-        <button class="etool" onclick="filterEd('entradas')">🥗 Entradas</button>
-        <button class="etool" onclick="filterEd('pratos')">🍽️ Pratos</button>
-        <button class="etool" onclick="filterEd('sobremesas')">🍰 Sobremesas</button>
-        <button class="etool" onclick="filterEd('bebidas')">🥂 Bebidas</button>
+        <button class="etool" onclick="filterEd('cafe')">Cafe da Manha</button>
+        <button class="etool" onclick="filterEd('entradas')">Entradas</button>
+        <button class="etool" onclick="filterEd('pratos')">Pratos</button>
+        <button class="etool" onclick="filterEd('sobremesas')">Sobremesas</button>
+        <button class="etool" onclick="filterEd('bebidas')">Bebidas</button>
       </div>
-      <div class="ed-grid" id="ed-grid"><div class="loading"><div class="spinner spin"></div><div class="loading-txt">Carregando...</div></div></div>
+      <div class="ed-grid" id="ed-grid"><div class="loading"><div class="spinner spin"></div></div></div>
     </div>
   </div>
 
   <!-- FINANCEIRO -->
   <div class="page" id="p-financeiro">
     <div class="fin-wrap">
-      <div class="fin-hero"><h2>💰 Financeiro</h2><p>Faturamento e pedidos em tempo real.</p></div>
+      <div class="fin-hero"><h2>Financeiro</h2><p>Faturamento e pedidos em tempo real.</p></div>
       <div class="fcards" id="fcards"></div>
       <div class="fpills" id="fpills"></div>
       <div class="ftable">
@@ -248,39 +273,58 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
   </div>
 
   <div class="bnav no-print">
-    <button class="bni on" id="bn-coz" onclick="goPage('cozinha')"><span class="bni-ic">🍳</span><span class="bni-lbl">Cozinha</span><span class="nb" id="bn-badge" style="display:none"></span></button>
-    <button class="bni" id="bn-ed" onclick="goPage('cardapio')"><span class="bni-ic">📋</span><span class="bni-lbl">Cardápio</span></button>
-    <button class="bni" id="bn-fin" onclick="goPage('financeiro')"><span class="bni-ic">💰</span><span class="bni-lbl">Financeiro</span></button>
+    <button class="bni on" id="bn-coz" onclick="goPage('cozinha')">
+      <span class="bni-icon"><svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg></span>
+      <span class="bni-lbl">Cozinha</span>
+      <span class="nb" id="bn-badge" style="display:none"></span>
+    </button>
+    <button class="bni" id="bn-ed" onclick="goPage('cardapio')">
+      <span class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>
+      <span class="bni-lbl">Cardapio</span>
+    </button>
+    <button class="bni" id="bn-fin" onclick="goPage('financeiro')">
+      <span class="bni-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></span>
+      <span class="bni-lbl">Financeiro</span>
+    </button>
   </div>
 </div>
 
-<!-- MODAL ITEM -->
+<!-- MODAL -->
 <div class="modal-bg no-print" id="modal-bg">
   <div class="modal">
     <div class="modal-pill"></div>
     <div class="modal-title" id="modal-title">Novo Item</div>
-    <div class="mf-row">
-      <div class="mf"><label>Emoji</label><input type="text" id="m-emoji" placeholder="🍔" maxlength="4"></div>
-      <div class="mf"><label>Preço (R$)</label><input type="number" id="m-price" placeholder="0,00" step="0.01" min="0" inputmode="decimal"></div>
+    <!-- Preview foto -->
+    <div class="mf">
+      <label>Foto do prato</label>
+      <div class="img-preview" id="img-preview" onclick="document.getElementById('img-file').click()">
+        <svg class="img-preview-icon" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        <div class="img-preview-txt">Clique para adicionar foto<br><small style="color:#4a3e2e;">JPG ou PNG — aparece no cardapio do hospede</small></div>
+      </div>
+      <input type="file" id="img-file" accept="image/*" style="display:none" onchange="onImgSelect(this)">
+      <input type="text" id="m-img-url" placeholder="Ou cole a URL da imagem aqui" style="margin-top:6px;">
     </div>
-    <div class="mf"><label>Nome</label><input type="text" id="m-name" placeholder="Ex: Salmão Grelhado"></div>
-    <div class="mf"><label>Descrição</label><textarea id="m-desc" placeholder="Breve descrição..."></textarea></div>
+    <div class="mf-row">
+      <div class="mf"><label>Nome</label><input type="text" id="m-name" placeholder="Ex: Salmao Grelhado"></div>
+      <div class="mf"><label>Preco (R$)</label><input type="number" id="m-price" placeholder="0,00" step="0.01" min="0" inputmode="decimal"></div>
+    </div>
+    <div class="mf"><label>Descricao</label><textarea id="m-desc" placeholder="Breve descricao do prato..."></textarea></div>
     <div class="mf-row">
       <div class="mf"><label>Categoria</label>
         <select id="m-cat">
-          <option value="cafe">☕ Café da Manhã</option>
-          <option value="entradas">🥗 Entradas</option>
-          <option value="pratos" selected>🍽️ Pratos</option>
-          <option value="sobremesas">🍰 Sobremesas</option>
-          <option value="bebidas">🥂 Bebidas</option>
+          <option value="cafe">Cafe da Manha</option>
+          <option value="entradas">Entradas</option>
+          <option value="pratos" selected>Pratos</option>
+          <option value="sobremesas">Sobremesas</option>
+          <option value="bebidas">Bebidas</option>
         </select>
       </div>
       <div class="mf"><label>Destaque</label>
-        <select id="m-tag"><option value="">Nenhum</option><option value="popular">⭐ Popular</option><option value="new">✨ Novo</option></select>
+        <select id="m-tag"><option value="">Nenhum</option><option value="popular">Popular</option><option value="new">Novidade</option></select>
       </div>
     </div>
     <div class="mf"><label>Disponibilidade</label>
-      <select id="m-avail"><option value="true">✅ Disponível</option><option value="false">❌ Indisponível</option></select>
+      <select id="m-avail"><option value="true">Disponivel</option><option value="false">Indisponivel</option></select>
     </div>
     <div class="modal-acts">
       <button class="mact cancel" onclick="closeModal()">Cancelar</button>
@@ -289,322 +333,480 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
   </div>
 </div>
 
-<div id="print-area" class="print-area"></div>
+<!-- CUPOM TÉRMICO (só renderizado no print) -->
+<div id="thermal-coupon"></div>
+
 <div class="toasts" id="toasts"></div>
 
 <script>
-/* ─── CONFIG ─── */
 var SB_URL='https://ngxxdvyhafvisuwtlvvb.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5neHhkdnloYWZ2aXN1d3RsdnZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMjkyMDAsImV4cCI6MjA5NjYwNTIwMH0.-013oHxOAec7Dg3whGiTgg6KWdyE8_taCqWVn3Y-_HU';
-var HOTEL_SLUG='grand-suite';
+var HOTEL_SLUG='peca-aqui';
 var WA_NUM='5566996369065';
-var HOTEL_NAME='Grand Suite Hotel';
-var CREDS={cozinha:'hotel123',admin:'grand2024'};
-var CAT_LABELS={all:'Todos',cafe:'☕ Café',entradas:'🥗 Entradas',pratos:'🍽️ Pratos',sobremesas:'🍰 Sobremesas',bebidas:'🥂 Bebidas'};
-var ST_LABELS={pending:'Aguardando',making:'Em preparo',ready:'Pronto',done:'Finalizado'};
+var HOTEL_NAME='Peca Aqui';
+var CREDS={cozinha:'cozinha123',admin:'admin2024'};
+var CAT_LABELS={all:'Todos',cafe:'Cafe da Manha',entradas:'Entradas',pratos:'Pratos Principais',sobremesas:'Sobremesas',bebidas:'Bebidas'};
+var ST_L={pending:'Aguardando',making:'Em preparo',ready:'Pronto',done:'Finalizado'};
 var ST_NEXT={pending:'making',making:'ready',ready:'done'};
-var ST_NEXT_LBL={pending:'▶ Iniciar Preparo',making:'✅ Marcar Pronto',ready:'📦 Confirmar Entrega'};
+var ST_NL={pending:'Iniciar Preparo',making:'Marcar Pronto',ready:'Confirmar Entrega'};
 var ST_CLS={pending:'fst-p',making:'fst-m',ready:'fst-r',done:'fst-d'};
+var hotelId=null,orders=[],menuItems=[],loggedIn=false,stFilter='all',edFilter='all',finFilter='all',editingId=null,knownIds={};
+var imgBase64=null; /* imagem selecionada no modal */
 
-/* ─── ESTADO ─── */
-var hotelId=null,orders=[],menuItems=[],loggedIn=false;
-var stFilter='all',edFilter='all',finFilter='all',editingId=null;
-var knownIds={};
-
-/* ─── REST ─── */
-function sbFetch(path,opts){
-  var url=SB_URL+'/rest/v1/'+path;
-  var headers={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};
-  return fetch(url,Object.assign({headers:headers},opts||{}));
+function sbFetch(p,method,body){
+  var url=SB_URL+'/rest/v1/'+p;
+  var h={
+    'apikey':SB_KEY,
+    'Authorization':'Bearer '+SB_KEY,
+    'Content-Type':'application/json'
+  };
+  /* PATCH precisa de return=representation para confirmar sucesso */
+  if(method==='POST'||method==='PATCH') h['Prefer']='return=representation';
+  var opts={method:method,headers:h};
+  if(body!==undefined) opts.body=JSON.stringify(body);
+  return fetch(url,opts).then(function(r){
+    if(!r.ok) return r.text().then(function(t){throw new Error(r.status+': '+t);});
+    return r;
+  });
 }
-function sbGet(p){return sbFetch(p,{method:'GET'});}
-function sbPost(p,b){return sbFetch(p,{method:'POST',body:JSON.stringify(b)});}
-function sbPatch(p,b){return sbFetch(p,{method:'PATCH',body:JSON.stringify(b)});}
-function sbDelete(p){return sbFetch(p,{method:'DELETE'});}
+function sbGet(p){return sbFetch(p,'GET');}
+function sbPost(p,b){return sbFetch(p,'POST',b);}
+function sbPatch(p,b){return sbFetch(p,'PATCH',b);}
+function sbDel(p){return sbFetch(p,'DELETE');}
 function fmt(v){return 'R$ '+parseFloat(v).toFixed(2).replace('.',',');}
+function fmtDt(d){var dt=d?new Date(d):new Date();var dia=('0'+dt.getDate()).slice(-2);var mes=('0'+(dt.getMonth()+1)).slice(-2);var ano=dt.getFullYear();var h=('0'+dt.getHours()).slice(-2);var m=('0'+dt.getMinutes()).slice(-2);return dia+'/'+mes+'/'+ano+' as '+h+'h'+m;}
 
-/* ─── REALTIME ─── */
-var wsConn=null;
-function connectRT(){
-  if(!hotelId)return;
+/* Redimensiona imagem para max 400px antes de salvar como base64 — evita erros no Supabase */
+function resizeImg(dataUrl, cb){
   try{
-    var wsUrl=SB_URL.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+SB_KEY+'&vsn=1.0.0';
-    wsConn=new WebSocket(wsUrl);
-    wsConn.onopen=function(){
-      wsConn.send(JSON.stringify({topic:'realtime:public:orders',event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'orders'}]}},ref:'1'}));
-      wsConn.send(JSON.stringify({topic:'realtime:public:menu_items',event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'menu_items'}]}},ref:'2'}));
-      toast('ok','🟢 Realtime conectado');
+    var img=new Image();
+    img.onload=function(){
+      var MAX=400;
+      var w=img.width, h=img.height;
+      if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
+      if(h>MAX){w=Math.round(w*MAX/h);h=MAX;}
+      var c=document.createElement('canvas');
+      c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.82));
     };
-    wsConn.onmessage=function(e){
-      try{
-        var msg=JSON.parse(e.data);
-        var ev=msg.event;
-        var pl=msg.payload;
-        if(ev==='postgres_changes'||(pl&&pl.type)){
-          var tbl=(pl&&pl.table)||(pl&&pl.data&&pl.data.table);
-          var rec=(pl&&pl.record)||(pl&&pl.data&&pl.data.record);
-          if(tbl==='orders'){
-            loadOrders().then(function(){
-              alertNewOrders();
-              renderOrders();
-              if(document.getElementById('p-financeiro').className.indexOf('on')>=0) renderFin();
-            });
-          }
-          if(tbl==='menu_items'){
-            loadMenuItems().then(function(){
-              if(document.getElementById('p-cardapio').className.indexOf('on')>=0) renderEditor();
-            });
-          }
-        }
-      }catch(ex){}
-    };
-    wsConn.onerror=function(){};
-    wsConn.onclose=function(){setTimeout(connectRT,5000);};
-  }catch(ex){}
+    img.onerror=function(){cb(dataUrl);}; /* fallback sem resize */
+    img.src=dataUrl;
+  }catch(e){cb(dataUrl);}
 }
 
-/* ─── RELÓGIO ─── */
-function tickClock(){var n=new Date();document.getElementById('clock').textContent=[n.getHours(),n.getMinutes()].map(function(x){return('0'+x).slice(-2);}).join(':');}
-setInterval(tickClock,1000);tickClock();
+/* RELÓGIO */
+function tick(){var n=new Date();document.getElementById('clock').textContent=[n.getHours(),n.getMinutes()].map(function(x){return('0'+x).slice(-2);}).join(':');}
+setInterval(tick,1000);tick();
 
-/* ─── LOGIN ─── */
-function doLogin(){
-  var u=document.getElementById('l-user').value.trim().toLowerCase();
-  var p=document.getElementById('l-pass').value;
-  if(CREDS[u]&&CREDS[u]===p){
-    document.getElementById('l-err').style.display='none';
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('app').style.display='block';
-    loggedIn=true;initApp();
-  } else {document.getElementById('l-err').style.display='block';document.getElementById('l-pass').value='';}
-}
-function doLogout(){loggedIn=false;document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';if(wsConn)wsConn.close();}
+/* LOGIN */
+function doLogin(){var u=document.getElementById('l-user').value.trim().toLowerCase();var p=document.getElementById('l-pass').value;if(CREDS[u]&&CREDS[u]===p){document.getElementById('l-err').style.display='none';document.getElementById('login-screen').style.display='none';document.getElementById('app').style.display='block';loggedIn=true;initApp();}else{document.getElementById('l-err').style.display='block';document.getElementById('l-pass').value='';}}
+function doLogout(){loggedIn=false;document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';}
 
-/* ─── NAV ─── */
+/* NAV */
 function goPage(pg){
   var pages=['cozinha','cardapio','financeiro'];
   for(var i=0;i<pages.length;i++){
-    document.getElementById('p-'+pages[i]).className='page'+(pages[i]===pg?' on':'');
-    var bn=document.getElementById('bn-'+(pages[i]==='cozinha'?'coz':pages[i]==='cardapio'?'ed':'fin'));
-    if(bn)bn.className='bni'+(pages[i]===pg?' on':'');
-    var dn=document.getElementById('dnt-'+(pages[i]==='cozinha'?'coz':pages[i]==='cardapio'?'ed':'fin'));
-    if(dn)dn.className='dnt'+(pages[i]===pg?' on':'');
+    var pid=pages[i];
+    document.getElementById('p-'+pid).className='page'+(pid===pg?' on':'');
+    var bmap={cozinha:'bn-coz',cardapio:'bn-ed',financeiro:'bn-fin'};
+    var dmap={cozinha:'dnt-coz',cardapio:'dnt-ed',financeiro:'dnt-fin'};
+    var bn=document.getElementById(bmap[pid]);if(bn)bn.className='bni'+(pid===pg?' on':'');
+    var dn=document.getElementById(dmap[pid]);if(dn)dn.className='dnt'+(pid===pg?' on':'');
   }
   if(pg==='cardapio'){loadMenuItems().then(renderEditor);}
   if(pg==='financeiro'){loadOrders().then(renderFin);}
   window.scrollTo(0,0);
 }
 
-/* ─── CARREGAR DADOS ─── */
-function loadOrders(){
-  return sbGet('orders?hotel_id=eq.'+hotelId+'&order=created_at.desc&limit=100')
-    .then(function(r){return r.json();})
-    .then(function(data){if(Array.isArray(data))orders=data;})
-    .catch(function(){});
-}
-function loadMenuItems(){
-  return sbGet('menu_items?hotel_id=eq.'+hotelId+'&order=sort_order.asc,id.asc')
-    .then(function(r){return r.json();})
-    .then(function(data){if(Array.isArray(data))menuItems=data;})
-    .catch(function(){});
+/* REALTIME */
+var ws=null;
+function connectRT(){
+  if(!hotelId)return;
+  try{
+    var url=SB_URL.replace('https://','wss://')+'/realtime/v1/websocket?apikey='+SB_KEY+'&vsn=1.0.0';
+    ws=new WebSocket(url);
+    ws.onopen=function(){
+      ws.send(JSON.stringify({topic:'realtime:public:orders',event:'phx_join',payload:{config:{postgres_changes:[{event:'*',schema:'public',table:'orders'}]}},ref:'1'}));
+      ws.send(JSON.stringify({topic:'realtime:public:menu_items',event:'phx_join',payload:{config:{postgres_changes:[{event:'*',schema:'public',table:'menu_items'}]}},ref:'2'}));
+      toast('ok','Conectado — recebendo pedidos ao vivo');
+    };
+    ws.onmessage=function(e){
+      try{
+        var m=JSON.parse(e.data);
+        if(m.event==='postgres_changes'||(m.payload&&m.payload.table)){
+          var t=(m.payload&&m.payload.table)||(m.payload&&m.payload.data&&m.payload.data.table);
+          if(t==='orders'){loadOrders().then(function(){alertNew();renderOrders();if(document.getElementById('p-financeiro').className.indexOf('on')>=0)renderFin();});}
+          if(t==='menu_items'){loadMenuItems().then(function(){if(document.getElementById('p-cardapio').className.indexOf('on')>=0)renderEditor();});}
+        }
+      }catch(ex){}
+    };
+    ws.onerror=function(){};ws.onclose=function(){setTimeout(connectRT,5000);};
+  }catch(ex){}
 }
 
-/* ─── COZINHA ─── */
-function renderFilterTabs(){
-  var statuses=['all','pending','making','ready','done'];
-  var labels={all:'Todos',pending:'Aguardando',making:'Em preparo',ready:'Prontos',done:'Finalizados'};
+/* DATA */
+function loadOrders(){return sbGet('orders?hotel_id=eq.'+hotelId+'&order=created_at.desc&limit=100').then(function(r){return r.json();}).then(function(d){if(Array.isArray(d))orders=d;}).catch(function(){});}
+function loadMenuItems(){return sbGet('menu_items?hotel_id=eq.'+hotelId+'&order=sort_order.asc,id.asc').then(function(r){return r.json();}).then(function(d){if(Array.isArray(d))menuItems=d;}).catch(function(){});}
+
+/* COZINHA */
+function renderTabs(){
+  var sts=['all','pending','making','ready','done'];
+  var lbs={all:'Todos',pending:'Aguardando',making:'Em preparo',ready:'Prontos',done:'Finalizados'};
   var html='';
-  for(var i=0;i<statuses.length;i++){
-    var s=statuses[i];
-    var n=s==='all'?orders.length:orders.filter(function(o){return o.status===s;}).length;
-    html+='<button class="ftab'+(stFilter===s?' on':'')+'" data-st="'+s+'">'+labels[s]+' <span class="ftab-n">'+n+'</span></button>';
-  }
+  for(var i=0;i<sts.length;i++){var s=sts[i];var n=s==='all'?orders.length:orders.filter(function(o){return o.status===s;}).length;html+='<button class="ftab'+(stFilter===s?' on':'')+'" data-st="'+s+'">'+lbs[s]+' <span class="ftab-n">'+n+'</span></button>';}
   var el=document.getElementById('filter-tabs');el.innerHTML=html;
-  var btns=el.querySelectorAll('.ftab');
-  for(var j=0;j<btns.length;j++){(function(btn,st){btn.onclick=function(){stFilter=st;renderFilterTabs();renderOrders();};})(btns[j],btns[j].getAttribute('data-st'));}
+  var bs=el.querySelectorAll('.ftab');
+  for(var j=0;j<bs.length;j++){(function(btn,st){btn.onclick=function(){stFilter=st;renderTabs();renderOrders();};})(bs[j],bs[j].getAttribute('data-st'));}
 }
-function alertNewOrders(){
+function alertNew(){
   var fresh=orders.filter(function(o){return o.status==='pending'&&!knownIds[o.id];});
   if(!fresh.length)return;
-  for(var i=0;i<fresh.length;i++){
-    knownIds[fresh[i].id]=true;
-    toast('warn','🔔 Novo pedido! #'+fresh[i].order_code+' — Quarto '+fresh[i].room);
-    beep();
-  }
+  for(var i=0;i<fresh.length;i++){knownIds[fresh[i].id]=true;toast('warn','Novo pedido! #'+fresh[i].order_code+' — Quarto '+fresh[i].room);beep();}
   updateBadge();
 }
-function beep(){
-  try{
-    var ctx=new(window.AudioContext||window.webkitAudioContext)();
-    var pairs=[[880,0],[1100,.18],[880,.36]];
-    for(var i=0;i<pairs.length;i++){(function(f,t){
-      var o=ctx.createOscillator(),g=ctx.createGain();
-      o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
-      g.gain.setValueAtTime(0,ctx.currentTime+t);
-      g.gain.linearRampToValueAtTime(.25,ctx.currentTime+t+.04);
-      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.18);
-      o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.2);
-    })(pairs[i][0],pairs[i][1]);}
-  }catch(e){}
-}
+function beep(){try{var ctx=new(window.AudioContext||window.webkitAudioContext)();[[880,0],[1100,.18],[880,.36]].forEach(function(pr){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=pr[0];o.connect(g);g.connect(ctx.destination);var t=ctx.currentTime+pr[1];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.start(t);o.stop(t+.2);});}catch(e){}}
 function updateBadge(){
   var p=orders.filter(function(o){return o.status==='pending';}).length;
   var bell=document.getElementById('bell'),bn=document.getElementById('bn-badge');
-  if(p>0){bell.className='bell on';document.getElementById('bell-n').textContent=p;bn.style.display='flex';bn.textContent=p;}
-  else{bell.className='bell';bn.style.display='none';}
+  if(p>0){bell.className='bell on';document.getElementById('bell-n').textContent=p;bn.style.display='flex';bn.textContent=p;}else{bell.className='bell';bn.style.display='none';}
   document.getElementById('cs-p').textContent=p;
   document.getElementById('cs-m').textContent=orders.filter(function(o){return o.status==='making';}).length;
   document.getElementById('cs-r').textContent=orders.filter(function(o){return o.status==='ready';}).length;
   document.getElementById('coz-sub').textContent=orders.length?orders.length+' pedido'+(orders.length>1?'s':'')+' hoje — ao vivo':'Aguardando pedidos...';
 }
 function renderOrders(){
-  renderFilterTabs();updateBadge();
+  renderTabs();updateBadge();
   var list=stFilter==='all'?orders:orders.filter(function(o){return o.status===stFilter;});
   list=list.slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
-  if(!list.length){
-    document.getElementById('olist').innerHTML='<div class="empty"><span class="empty-ic">'+(stFilter==='done'?'🎉':'🍽️')+'</span><div class="empty-txt">'+(stFilter==='all'?'Nenhum pedido ainda.<br>Os pedidos aparecem aqui em tempo real.':'Nenhum pedido neste status.')+'</div></div>';
-    return;
-  }
+  if(!list.length){document.getElementById('olist').innerHTML='<div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg></div><div class="empty-txt">'+(stFilter==='all'?'Nenhum pedido ainda.<br>Os pedidos aparecem aqui em tempo real.':'Nenhum pedido neste status.')+'</div></div>';return;}
   var now=Date.now(),html='';
   for(var i=0;i<list.length;i++){
     var o=list[i];
-    var elapsed=Math.floor((now-new Date(o.created_at).getTime())/60000);
-    var urgent=elapsed>15&&o.status==='pending';
-    var t=new Date(o.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    var items=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
-    var nextBtn=ST_NEXT[o.status]?'<button class="abtn next" onclick="updStatus(\''+o.id+'\',\''+ST_NEXT[o.status]+'\')">'+ST_NEXT_LBL[o.status]+'</button>':'<button class="abtn done" disabled>✅ Concluído</button>';
-    var itHtml='';for(var j=0;j<items.length;j++)itHtml+='<div class="oi"><span class="oi-qty">'+items[j].qty+'×</span><span class="oi-name">'+items[j].emoji+' '+items[j].name+'</span><span class="oi-price">'+fmt(items[j].price*items[j].qty)+'</span></div>';
-    html+='<div class="ocard'+(urgent?' new-flash':'')+'">'+
+    var el=Math.floor((now-new Date(o.created_at).getTime())/60000);
+    var urg=el>15&&o.status==='pending';
+    var dt=fmtDt(o.created_at);
+    var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+    var nxt=ST_NEXT[o.status]?'<button class="abtn next" onclick="updStatus(\''+o.id+'\',\''+ST_NEXT[o.status]+'\')">'+ST_NL[o.status]+'</button>':'<button class="abtn fin" disabled>Finalizado</button>';
+    var itHtml='';
+    for(var j=0;j<its.length;j++){
+      var photoHtml=its[j].image_url
+        ?'<img src="'+its[j].image_url+'" alt="" onerror="this.style.display=\'none\'">'
+        :'<svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>';
+      itHtml+='<div class="oi"><div class="oi-photo">'+photoHtml+'</div><span class="oi-qty">'+its[j].qty+'x</span><span class="oi-name">'+its[j].name+'</span><span class="oi-price">'+fmt(its[j].price*its[j].qty)+'</span></div>';
+    }
+    html+='<div class="ocard">'+
       '<div class="ocard-bar bar-'+o.status+'"></div>'+
-      '<div class="ocard-head"><div class="ocard-id">Pedido #'+o.order_code+' <small>· '+t+'</small></div>'+
-      '<div class="ocard-tags"><span class="otag otag-room">🏨 '+o.room+'</span><span class="otag '+(o.mode==='delivery'?'otag-del':'otag-pic')+'">'+(o.mode==='delivery'?'🛏️ Quarto':'🚶 Retirada')+'</span>'+(urgent?'<span class="otag otag-urg">⚠️ '+elapsed+'min</span>':'<span class="otag otag-time">'+(elapsed<1?'agora':elapsed+'min')+'</span>')+'</div></div>'+
-      '<div class="ocard-items">'+itHtml+(o.obs?'<div class="ocard-obs">📝 '+o.obs+'</div>':'')+'</div>'+
-      '<div class="ocard-foot"><div class="ocard-tot">'+fmt(o.total)+'</div><div class="ocard-actions">'+nextBtn+'<button class="abtn pr" onclick="printTicket(\''+o.id+'\')">🖨️</button><button class="abtn wa" onclick="sendWA(\''+o.id+'\')">📲</button></div></div>'+
+      '<div class="ocard-head">'+
+        '<div class="ocard-id">Pedido #'+o.order_code+' <small>— '+dt+'</small></div>'+
+        '<div class="ocard-badges">'+
+          '<span class="obadge ob-room">Quarto '+o.room+'</span>'+
+          '<span class="obadge '+(o.mode==='delivery'?'ob-del':'ob-pic')+'">'+(o.mode==='delivery'?'Entrega no quarto':'Retirada')+'</span>'+
+          (urg?'<span class="obadge ob-urg">'+el+' min</span>':'<span class="obadge ob-time">'+(el<1?'agora':el+'min')+'</span>')+
+        '</div>'+
+      '</div>'+
+      '<div class="ocard-items">'+itHtml+(o.obs?'<div class="ocard-obs">Obs: '+o.obs+'</div>':'')+'</div>'+
+      '<div class="ocard-foot">'+
+        '<div class="ocard-tot">'+fmt(o.total)+'</div>'+
+        '<div class="ocard-actions">'+nxt+'<button class="abtn pr" onclick="printCoupon(\''+o.id+'\')">Imprimir</button><button class="abtn wa" onclick="sendWA(\''+o.id+'\')">WhatsApp</button></div>'+
+      '</div>'+
     '</div>';
   }
   document.getElementById('olist').innerHTML=html;
 }
-
 function updStatus(id,ns){
   sbPatch('orders?id=eq.'+id,{status:ns})
-    .then(function(){toast('ok','🔄 Pedido → '+ST_LABELS[ns]);loadOrders().then(renderOrders);})
-    .catch(function(){toast('err','❌ Erro ao atualizar status');});
+    .then(function(){toast('ok','Pedido atualizado: '+ST_L[ns]);loadOrders().then(renderOrders);})
+    .catch(function(){toast('err','Erro ao atualizar status');});
 }
 
-/* ─── IMPRIMIR ─── */
-function printTicket(id){
-  var o=orders.find(function(x){return x.id===id||String(x.id)===String(id);})||null;
-  if(!o) return;
-  var items=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
-  var pa=document.getElementById('print-area');
-  var t=new Date(o.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  pa.innerHTML='<div style="font-family:monospace;font-size:13px;line-height:1.8;padding:20px;">'+
-    '<div style="text-align:center;font-size:16px;font-weight:bold;margin-bottom:8px;">'+HOTEL_NAME+'</div>'+
-    '<div style="text-align:center;margin-bottom:10px;">━━━━━━━━━━━━━━━━━━━━━</div>'+
-    '<div><b>COMANDA #'+o.order_code+'</b></div>'+
-    '<div>Quarto: <b>'+o.room+'</b></div>'+
-    '<div>Modo: '+(o.mode==='delivery'?'Entrega no quarto':'Retirada na cozinha')+'</div>'+
-    '<div>Horário: '+t+'</div>'+
-    '<div style="margin:8px 0;">━━━━━━━━━━━━━━━━━━━━━</div>'+
-    '<div><b>ITENS:</b></div>'+
-    items.map(function(i){return '<div>'+i.qty+'x '+i.name+' ... '+fmt(i.price*i.qty)+'</div>';}).join('')+
-    (o.obs?'<div style="margin-top:6px;"><b>Obs:</b> '+o.obs+'</div>':'')+
-    '<div style="margin:8px 0;">━━━━━━━━━━━━━━━━━━━━━</div>'+
-    '<div>Subtotal: '+fmt(o.subtotal)+'</div>'+
-    '<div>Taxa (10%): '+fmt(o.tax)+'</div>'+
-    '<div style="font-size:15px;font-weight:bold;">TOTAL: '+fmt(o.total)+'</div>'+
-    '<div style="text-align:center;margin-top:14px;">Bom apetite! 🍽️</div>'+
-  '</div>';
-  pa.style.display='block';
-  window.print();
-  setTimeout(function(){pa.style.display='none';},1200);
+/* IMPRESSÃO CUPOM TÉRMICO — layout bonito, popup robusto */
+function printCoupon(id){
+  var o=null;
+  for(var i=0;i<orders.length;i++){if(String(orders[i].id)===String(id)){o=orders[i];break;}}
+  if(!o){toast('err','Pedido nao encontrado');return;}
+
+  var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+  var dt=fmtDt(o.created_at);
+  var total=fmt(parseFloat(o.total||0));
+  var tipo=o.mode==='delivery'?'Entrega no local':'Retirada';
+
+  /* Linhas dos itens */
+  var itRows='';
+  for(var j=0;j<its.length;j++){
+    var it=its[j];
+    itRows+=
+      '<div class="item-row">'+
+        '<div class="item-left"><span class="item-qty">'+it.qty+'x</span> '+it.name+'</div>'+
+        '<div class="item-right">'+fmt(it.price*it.qty)+'</div>'+
+      '</div>';
+  }
+
+  var obsHtml=o.obs
+    ?'<div class="obs">Obs: '+o.obs+'</div>'
+    :'';
+
+  var html='<!DOCTYPE html><html lang="pt-BR"><head>'+
+    '<meta charset="UTF-8">'+
+    '<style>'+
+      '@page { size: 80mm auto; margin: 0; }'+
+      '* { margin: 0; padding: 0; box-sizing: border-box; }'+
+      'html {'+
+        'background: #fff;'+
+      '}'+
+      'body {'+
+        'width: 80mm;'+
+        'margin: 0 auto;'+        /* centraliza na página */
+        'background: #fff;'+
+        'color: #000;'+
+        'font-family: "Courier New", Courier, monospace;'+
+      '}'+
+      '.ticket {'+
+        'width: 100%;'+
+        'padding: 4mm 4mm;'+
+        'font-size: 9pt;'+
+        'line-height: 1.5;'+
+      '}'+
+      '.header { text-align: center; margin-bottom: 3mm; }'+
+      '.hotel-name { font-size: 13pt; font-weight: bold; letter-spacing: 1px; }'+
+      '.header-sub { font-size: 7.5pt; color: #444; margin-top: 1mm; }'+
+      '.sep { border: none; border-top: 1px dashed #555; margin: 3mm 0; }'+
+      '.sep-solid { border: none; border-top: 2px solid #000; margin: 3mm 0; }'+
+      '.info-table { width: 100%; border-collapse: collapse; margin-bottom: 1mm; }'+
+      '.info-table td { font-size: 8.5pt; padding: 0.8mm 0; vertical-align: top; }'+
+      '.info-table .lbl { color: #555; width: 38%; }'+
+      '.info-table .val { font-weight: bold; text-align: right; }'+
+      '.section-title { font-size: 8pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #333; margin-bottom: 2mm; }'+
+      '.item-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2mm; font-size: 9pt; }'+
+      '.item-left { flex: 1; padding-right: 2mm; }'+
+      '.item-qty { font-weight: bold; }'+
+      '.item-right { font-weight: bold; white-space: nowrap; }'+
+      '.obs { font-size: 8pt; font-style: italic; color: #444; margin-top: 1mm; padding: 2mm; border: 1px dashed #aaa; }'+
+      '.total-row { display: flex; justify-content: space-between; align-items: baseline; }'+
+      '.total-lbl { font-size: 12pt; font-weight: bold; }'+
+      '.total-val { font-size: 13pt; font-weight: bold; }'+
+      '.footer { text-align: center; font-size: 7.5pt; color: #555; margin-top: 2mm; }'+
+      '.cut-space { height: 14mm; }'+
+    '</style>'+
+  '</head><body>'+
+  '<div class="ticket">'+
+
+    '<div class="header">'+
+      '<div class="hotel-name">'+HOTEL_NAME+'</div>'+
+      '<div class="header-sub">Pedido de mesa / quarto</div>'+
+    '</div>'+
+
+    '<hr class="sep-solid">'+
+
+    '<table class="info-table">'+
+      '<tr><td class="lbl">Pedido</td>    <td class="val">#'+o.order_code+'</td></tr>'+
+      '<tr><td class="lbl">Mesa/Quarto</td><td class="val">'+o.room+'</td></tr>'+
+      '<tr><td class="lbl">Tipo</td>      <td class="val" style="font-size:7.5pt;">'+tipo+'</td></tr>'+
+      '<tr><td class="lbl">Data/Hora</td> <td class="val" style="font-size:7.5pt;">'+dt+'</td></tr>'+
+    '</table>'+
+
+    '<hr class="sep">'+
+    '<div class="section-title">Itens do Pedido</div>'+
+
+    itRows+
+    obsHtml+
+
+    '<hr class="sep">'+
+
+    '<div class="total-row">'+
+      '<span class="total-lbl">TOTAL</span>'+
+      '<span class="total-val">'+total+'</span>'+
+    '</div>'+
+
+    '<hr class="sep">'+
+
+    '<div class="footer">'+
+      'Obrigado pela preferencia!<br>'+HOTEL_NAME+
+    '</div>'+
+
+    '<div class="cut-space"></div>'+
+  '</div>'+
+  '</body></html>';
+
+  /* Abre nova aba com o cupom e imprime */
+  var pw=window.open('','_blank');
+  if(!pw){toast('err','Permita popups para imprimir');return;}
+  pw.document.open();
+  pw.document.write(html);
+  pw.document.close();
+
+  /* Aguarda o documento carregar completamente */
+  setTimeout(function(){
+    try{
+      pw.focus();
+      pw.print();
+      /* Fecha após imprimir */
+      setTimeout(function(){try{pw.close();}catch(e){}},3000);
+    }catch(e){toast('err','Erro ao imprimir: '+e.message);}
+  },600);
 }
+
+/* WHATSAPP */
 function sendWA(id){
-  var o=orders.find(function(x){return x.id===id||String(x.id)===String(id);})||null;
-  if(!o)return;
-  var items=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
-  var t=new Date(o.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  var m='*'+HOTEL_NAME+' — PEDIDO #'+o.order_code+'*\n━━━━━━━━━━━━━━━━\n🏨 Quarto: '+o.room+'\n'+(o.mode==='delivery'?'🛏️ Entrega no quarto':'🚶 Retirada na cozinha')+'\n🕐 '+t+'\n📊 Status: '+ST_LABELS[o.status]+'\n━━━━━━━━━━━━━━━━\n*ITENS:*\n';
-  for(var i=0;i<items.length;i++)m+='• '+items[i].qty+'x '+items[i].name+' — '+fmt(items[i].price*items[i].qty)+'\n';
-  if(o.obs)m+='\n📝 Obs: '+o.obs+'\n';
-  m+='━━━━━━━━━━━━━━━━\n'+fmt(o.subtotal)+' + taxa '+fmt(o.tax)+'\n*TOTAL: '+fmt(o.total)+'*';
+  var o=null;for(var i=0;i<orders.length;i++){if(String(orders[i].id)===String(id)){o=orders[i];break;}}if(!o)return;
+  var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+  var dt=fmtDt(o.created_at);
+  var m='*'+HOTEL_NAME+' — PEDIDO #'+o.order_code+'*\n';
+  m+='================================\n';
+  m+='Quarto: '+o.room+'\n';
+  m+=(o.mode==='delivery'?'Tipo: Entrega no quarto':'Tipo: Retirada na cozinha')+'\n';
+  m+='Data/Hora: '+dt+'\n';
+  m+='Status: '+ST_L[o.status]+'\n';
+  m+='================================\n';
+  m+='*ITENS DO PEDIDO:*\n';
+  its.forEach(function(i){m+='  '+i.qty+'x '+i.name+' .... '+fmt(i.price*i.qty)+'\n';});
+  if(o.obs)m+='\nObservacao: '+o.obs+'\n';
+  m+='================================\n';
+  m+='Subtotal: '+fmt(o.subtotal)+'\n';
+  m+='*TOTAL: '+fmt(o.total)+'*';
   window.open('https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(m),'_blank');
 }
 
-/* ─── EDITOR ─── */
+/* EDITOR */
 function filterEd(c){edFilter=c;renderEditor();}
 function renderEditor(){
   var list=edFilter==='all'?menuItems:menuItems.filter(function(i){return i.category===edFilter;});
-  if(!list.length){document.getElementById('ed-grid').innerHTML='<div class="empty"><span class="empty-ic">🍽️</span><div class="empty-txt">Nenhum item.</div></div>';return;}
+  if(!list.length){document.getElementById('ed-grid').innerHTML='<div class="empty"><div class="empty-txt">Nenhum item nesta categoria.</div></div>';return;}
   var html='';
   for(var i=0;i<list.length;i++){
     var it=list[i];
+    var photoHtml=it.image_url
+      ?'<img src="'+it.image_url+'" alt="'+it.name+'" onerror="this.style.display=\'none\'">'
+      :'<svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>';
     html+='<div class="ecard'+(it.available?'':' unavail')+'">'+
-      '<div class="ec-top"><div class="ec-emoji">'+it.emoji+'</div><div class="ec-info"><div class="ec-name">'+it.name+'</div><div class="ec-meta">'+(CAT_LABELS[it.category]||it.category)+(it.tag?' · '+(it.tag==='popular'?'⭐ Popular':'✨ Novo'):'')+'</div></div><div class="ec-price">'+fmt(it.price)+'</div></div>'+
+      '<div class="ec-top">'+
+        '<div class="ec-photo">'+photoHtml+'</div>'+
+        '<div class="ec-info"><div class="ec-name">'+it.name+'</div><div class="ec-meta">'+(CAT_LABELS[it.category]||it.category)+(it.tag?' — '+(it.tag==='popular'?'Popular':'Novidade'):'')+'</div></div>'+
+        '<div class="ec-price">'+fmt(it.price)+'</div>'+
+      '</div>'+
       '<div class="ec-acts">'+
-        '<button class="ecbtn '+(it.available?'avail-on':'avail-off')+'" onclick="toggleAvail('+it.id+')">'+(it.available?'✅ Disponível':'❌ Indisponível')+'</button>'+
-        '<button class="ecbtn edit" onclick="openEdit('+it.id+')">✏️ Editar</button>'+
-        '<button class="ecbtn del" onclick="delItem('+it.id+')">🗑️</button>'+
-      '</div></div>';
+        '<button class="ecbtn '+(it.available?'avail-on':'avail-off')+'" onclick="toggleAvail('+it.id+')">'+(it.available?'Disponivel':'Indisponivel')+'</button>'+
+        '<button class="ecbtn edit" onclick="openEdit('+it.id+')">Editar</button>'+
+        '<button class="ecbtn del" onclick="delItem('+it.id+')">Remover</button>'+
+      '</div>'+
+    '</div>';
   }
   document.getElementById('ed-grid').innerHTML=html;
 }
-function toggleAvail(id){
-  var it=menuItems.find(function(x){return x.id===id;});if(!it)return;
-  sbPatch('menu_items?id=eq.'+id+'&hotel_id=eq.'+hotelId,{available:!it.available})
-    .then(function(){return loadMenuItems();})
-    .then(function(){renderEditor();toast('ok','📋 '+it.name+': '+(it.available?'indisponível':'disponível'));})
-    .catch(function(){toast('err','❌ Erro ao atualizar');});
+function toggleAvail(id){var it=menuItems.find(function(x){return x.id===id;});if(!it)return;sbPatch('menu_items?id=eq.'+id+'&hotel_id=eq.'+hotelId,{available:!it.available}).then(function(){return loadMenuItems();}).then(function(){renderEditor();toast('ok',it.name+': '+(it.available?'indisponivel':'disponivel'));}).catch(function(){toast('err','Erro ao atualizar');});}
+function delItem(id){if(!confirm('Remover este item do cardapio?'))return;sbDel('menu_items?id=eq.'+id+'&hotel_id=eq.'+hotelId).then(function(){return loadMenuItems();}).then(function(){renderEditor();toast('ok','Item removido');}).catch(function(){toast('err','Erro ao remover');});}
+
+/* MODAL — com foto */
+function resetImgPreview(){
+  imgBase64=null;
+  document.getElementById('img-preview').innerHTML='<svg class="img-preview-icon" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><div class="img-preview-txt">Clique para adicionar foto<br><small style="color:#4a3e2e;">JPG ou PNG</small></div>';
+  document.getElementById('m-img-url').value='';
+  document.getElementById('img-file').value='';
 }
-function delItem(id){
-  if(!confirm('Remover este item do cardápio?'))return;
-  sbDelete('menu_items?id=eq.'+id+'&hotel_id=eq.'+hotelId)
-    .then(function(){return loadMenuItems();})
-    .then(function(){renderEditor();toast('ok','🗑️ Item removido');})
-    .catch(function(){toast('err','❌ Erro ao remover');});
+function onImgSelect(input){
+  if(!input.files||!input.files[0])return;
+  var file=input.files[0];
+  var reader=new FileReader();
+  reader.onload=function(e){
+    /* Redimensiona para max 400px antes de guardar */
+    resizeImg(e.target.result, function(resized){
+      imgBase64=resized;
+      document.getElementById('img-preview').innerHTML='<img src="'+resized+'" style="width:100%;height:100%;object-fit:cover;">';
+      document.getElementById('m-img-url').value='';
+    });
+  };
+  reader.readAsDataURL(file);
 }
-function openAdd(){editingId=null;document.getElementById('modal-title').textContent='Novo Item';['m-emoji','m-name','m-desc','m-price'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('m-cat').value='pratos';document.getElementById('m-tag').value='';document.getElementById('m-avail').value='true';document.getElementById('modal-bg').className='modal-bg on';}
+function openAdd(){
+  editingId=null;imgBase64=null;
+  document.getElementById('modal-title').textContent='Novo Item';
+  ['m-name','m-desc','m-price'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('m-cat').value='pratos';
+  document.getElementById('m-tag').value='';
+  document.getElementById('m-avail').value='true';
+  resetImgPreview();
+  document.getElementById('modal-bg').className='modal-bg on';
+}
 function openEdit(id){
   var it=menuItems.find(function(x){return x.id===id;});if(!it)return;
-  editingId=id;document.getElementById('modal-title').textContent='Editar Item';
-  document.getElementById('m-emoji').value=it.emoji;document.getElementById('m-name').value=it.name;
-  document.getElementById('m-desc').value=it.description;document.getElementById('m-price').value=it.price;
-  document.getElementById('m-cat').value=it.category;document.getElementById('m-tag').value=it.tag||'';
+  editingId=id;imgBase64=null;
+  document.getElementById('modal-title').textContent='Editar Item';
+  document.getElementById('m-name').value=it.name;
+  document.getElementById('m-desc').value=it.description;
+  document.getElementById('m-price').value=it.price;
+  document.getElementById('m-cat').value=it.category;
+  document.getElementById('m-tag').value=it.tag||'';
   document.getElementById('m-avail').value=String(it.available);
+  /* mostra foto atual */
+  if(it.image_url){document.getElementById('img-preview').innerHTML='<img src="'+it.image_url+'" style="width:100%;height:100%;object-fit:cover;">';document.getElementById('m-img-url').value=it.image_url;}
+  else{resetImgPreview();}
   document.getElementById('modal-bg').className='modal-bg on';
 }
 function closeModal(){document.getElementById('modal-bg').className='modal-bg';}
 function saveItem(){
   var name=document.getElementById('m-name').value.trim();
   var price=parseFloat(document.getElementById('m-price').value);
-  if(!name){toast('err','⚠️ Informe o nome');return;}
-  if(!price||price<=0){toast('err','⚠️ Informe o preço');return;}
-  var body={hotel_id:hotelId,emoji:document.getElementById('m-emoji').value||'🍽️',name:name,description:document.getElementById('m-desc').value.trim(),price:price,category:document.getElementById('m-cat').value,tag:document.getElementById('m-tag').value||null,available:document.getElementById('m-avail').value==='true'};
-  var req=editingId?sbPatch('menu_items?id=eq.'+editingId+'&hotel_id=eq.'+hotelId,body):sbPost('menu_items',body);
-  req.then(function(){return loadMenuItems();})
-    .then(function(){renderEditor();closeModal();toast('ok',editingId?'✏️ Item atualizado':'✅ Item adicionado');})
-    .catch(function(){toast('err','❌ Erro ao salvar');});
+  if(!name){toast('err','Informe o nome do item');return;}
+  if(!price||price<=0){toast('err','Informe um preco valido');return;}
+
+  var imgUrl=imgBase64||document.getElementById('m-img-url').value.trim()||null;
+
+  function doSave(finalImgUrl){
+    var body={
+      hotel_id:hotelId,
+      name:name,
+      description:document.getElementById('m-desc').value.trim(),
+      price:price,
+      category:document.getElementById('m-cat').value,
+      tag:document.getElementById('m-tag').value||null,
+      available:document.getElementById('m-avail').value==='true',
+      image_url:finalImgUrl
+    };
+    /* PATCH só envia os campos que mudaram, sem hotel_id duplicado */
+    var reqBody = editingId ? {
+      name:body.name, description:body.description, price:body.price,
+      category:body.category, tag:body.tag, available:body.available,
+      image_url:body.image_url
+    } : body;
+
+    var req=editingId
+      ?sbPatch('menu_items?id=eq.'+editingId+'&hotel_id=eq.'+hotelId, reqBody)
+      :sbPost('menu_items', body);
+
+    toast('','Salvando...');
+    req.then(function(r){return r.json();})
+      .then(function(){return loadMenuItems();})
+      .then(function(){renderEditor();closeModal();toast('ok',editingId?'Item atualizado com sucesso':'Novo item adicionado');})
+      .catch(function(e){
+        console.error('saveItem error:',e);
+        toast('err','Erro ao salvar: '+e.message);
+      });
+  }
+
+  /* Se tem imagem base64, redimensiona antes de salvar */
+  if(imgBase64){
+    resizeImg(imgBase64, function(resized){doSave(resized);});
+  } else {
+    doSave(imgUrl);
+  }
 }
 
-/* ─── FINANCEIRO ─── */
+/* FINANCEIRO */
 function renderFin(){
   var done=orders.filter(function(o){return o.status==='done';});
-  var totalR=done.reduce(function(s,o){return s+parseFloat(o.total||0);},0);
-  var allTot=orders.reduce(function(s,o){return s+parseFloat(o.total||0);},0);
+  var totR=done.reduce(function(s,o){return s+parseFloat(o.total||0);},0);
   var pend=orders.filter(function(o){return o.status==='pending';}).length;
-  var tick=orders.length?allTot/orders.length:0;
+  var tick=orders.length?orders.reduce(function(s,o){return s+parseFloat(o.total||0);},0)/orders.length:0;
   document.getElementById('fcards').innerHTML=
     '<div class="fcard"><div class="fcard-l">Total Pedidos</div><div class="fcard-v">'+orders.length+'</div><div class="fcard-s">Todos</div></div>'+
-    '<div class="fcard"><div class="fcard-l">Faturamento</div><div class="fcard-v">'+fmt(totalR)+'</div><div class="fcard-s">Entregues</div></div>'+
+    '<div class="fcard"><div class="fcard-l">Faturamento</div><div class="fcard-v">'+fmt(totR)+'</div><div class="fcard-s">Entregues</div></div>'+
     '<div class="fcard"><div class="fcard-l">Em aberto</div><div class="fcard-v" style="color:#E76F51">'+pend+'</div><div class="fcard-s">Aguardando</div></div>'+
-    '<div class="fcard"><div class="fcard-l">Ticket médio</div><div class="fcard-v">'+fmt(tick)+'</div><div class="fcard-s">Por pedido</div></div>';
-  var statuses=['all','pending','making','ready','done'];
-  var slbls={all:'Todos',pending:'Aguardando',making:'Em preparo',ready:'Prontos',done:'Finalizados'};
-  var ph='';
-  for(var i=0;i<statuses.length;i++){var s=statuses[i];ph+='<button class="fpill'+(finFilter===s?' on':'')+'" data-fs="'+s+'">'+slbls[s]+'</button>';}
+    '<div class="fcard"><div class="fcard-l">Ticket medio</div><div class="fcard-v">'+fmt(tick)+'</div><div class="fcard-s">Por pedido</div></div>';
+  var sts=['all','pending','making','ready','done'];var slb={all:'Todos',pending:'Aguardando',making:'Em preparo',ready:'Prontos',done:'Finalizados'};
+  var ph='';for(var i=0;i<sts.length;i++){var s=sts[i];ph+='<button class="fpill'+(finFilter===s?' on':'')+'" data-fs="'+s+'">'+slb[s]+'</button>';}
   document.getElementById('fpills').innerHTML=ph;
-  var pbtns=document.getElementById('fpills').querySelectorAll('.fpill');
-  for(var j=0;j<pbtns.length;j++){(function(btn,fs){btn.onclick=function(){finFilter=fs;var all=document.querySelectorAll('.fpill');for(var k=0;k<all.length;k++)all[k].className='fpill';btn.className='fpill on';renderFinRows();};})(pbtns[j],pbtns[j].getAttribute('data-fs'));}
+  var pbs=document.getElementById('fpills').querySelectorAll('.fpill');
+  for(var j=0;j<pbs.length;j++){(function(btn,fs){btn.onclick=function(){finFilter=fs;var all=document.querySelectorAll('.fpill');for(var x=0;x<all.length;x++)all[x].className='fpill';btn.className='fpill on';renderFinRows();};})(pbs[j],pbs[j].getAttribute('data-fs'));}
   renderFinRows();
 }
 function renderFinRows(){
@@ -613,38 +815,33 @@ function renderFinRows(){
   if(!list.length){document.getElementById('frows').innerHTML='<div class="empty" style="padding:24px;"><div class="empty-txt">Nenhum pedido.</div></div>';return;}
   var html='';
   for(var i=0;i<list.length;i++){
-    var o=list[i];
-    var items=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
-    html+='<div class="ftr"><span style="font-weight:800;color:#C9A84C">#'+o.order_code+'</span><span>'+o.room+'</span><span style="color:#A89B7E;font-size:11px">'+items.map(function(i){return i.qty+'x '+i.name;}).join(', ')+'</span><span style="font-weight:700">'+fmt(o.total)+'</span><span><span class="fst '+ST_CLS[o.status]+'">'+ST_LABELS[o.status]+'</span></span></div>';
+    var o=list[i];var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+    html+='<div class="ftr"><span style="font-weight:800;color:#C9A84C">#'+o.order_code+'</span><span>'+o.room+'</span><span style="color:#A89B7E;font-size:11px">'+its.map(function(i){return i.qty+'x '+i.name;}).join(', ')+'</span><span style="font-weight:700">'+fmt(o.total)+'</span><span><span class="fst '+ST_CLS[o.status]+'">'+ST_L[o.status]+'</span></span></div>';
   }
   document.getElementById('frows').innerHTML=html;
 }
 
-/* ─── TOASTS ─── */
+/* TOASTS */
 function toast(type,txt){var c=document.getElementById('toasts');var e=document.createElement('div');e.className='toast'+(type?' '+type:'');e.innerHTML='<span class="toast-t">'+txt+'</span>';c.appendChild(e);setTimeout(function(){try{c.removeChild(e);}catch(ex){}},4500);}
 
-/* ─── INIT APP ─── */
+/* INIT */
 function initApp(){
   sbGet('hotels?slug=eq.'+HOTEL_SLUG+'&select=id,name,whatsapp&limit=1')
     .then(function(r){return r.json();})
-    .then(function(data){
-      if(data&&data.length){
-        hotelId=data[0].id;
-        if(data[0].whatsapp)WA_NUM=data[0].whatsapp;
-        HOTEL_NAME=data[0].name||HOTEL_NAME;
-        return loadOrders();
-      } else {toast('err','Hotel não encontrado');}
+    .then(function(d){
+      if(d&&d.length){hotelId=d[0].id;if(d[0].whatsapp)WA_NUM=d[0].whatsapp;HOTEL_NAME=d[0].name||HOTEL_NAME;return loadOrders();}
+      else{toast('err','Hotel nao encontrado no banco');}
     })
     .then(function(){
       if(!hotelId)return;
-      /* Marca pedidos pendentes já existentes como conhecidos (não alerta ao logar) */
       orders.filter(function(o){return o.status!=='pending';}).forEach(function(o){knownIds[o.id]=true;});
-      renderFilterTabs();renderOrders();updateBadge();connectRT();
-      /* Polling de segurança a cada 15s */
-      setInterval(function(){if(!loggedIn)return;loadOrders().then(function(){alertNewOrders();renderOrders();if(document.getElementById('p-financeiro').className.indexOf('on')>=0)renderFin();});},15000);
+      renderTabs();renderOrders();updateBadge();connectRT();
+      setInterval(function(){if(!loggedIn)return;loadOrders().then(function(){alertNew();renderOrders();});},15000);
     })
-    .catch(function(e){toast('err','❌ Erro de conexão. Verifique o Supabase.');console.error(e);});
+    .catch(function(e){toast('err','Erro de conexao. Verifique o Supabase.');console.error(e);});
 }
+
+/* Adicionei coluna image_url no SQL */
 </script>
 </body>
 </html>
