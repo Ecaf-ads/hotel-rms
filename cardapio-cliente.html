@@ -565,6 +565,16 @@ function toast(type,txt){var c=document.getElementById('toasts');var e=document.
 setInterval(function(){if(document.getElementById('p-track').className.indexOf('on')>=0)renderTrack();},10000);
 
 function init(){
+  /* Lê ?quarto= da URL — preenchido automaticamente pelo QR Code */
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var qParam=params.get('quarto');
+    if(qParam){
+      var qNum=qParam.replace(/\D/g,'').slice(0,5);
+      document.getElementById('rinput').value=qNum;
+      onRoomChange(qNum);
+    }
+  }catch(e){}
   renderCats();
   document.getElementById('items-grid').innerHTML='<div class="loading"><div class="spinner spin"></div><div style="font-size:13px;margin-top:4px;">Conectando...</div></div>';
   sbGet('hotels?slug=eq.'+HOTEL_SLUG+'&select=id,name,whatsapp&limit=1')
