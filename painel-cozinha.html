@@ -171,8 +171,49 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .mact{flex:1;padding:13px;border-radius:8px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;}
 .mact.save{background:#C9A84C;border:none;color:#000;}.mact.cancel{background:none;border:1.5px solid rgba(201,168,76,.2);color:#A89B7E;}
 
-/* BNAV */
-.bnav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid rgba(201,168,76,.15);display:flex;z-index:40;}
+/* ── RELATÓRIO PERÍODO ── */
+.fin-toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.fin-toolbar label{font-size:11px;color:#A89B7E;font-weight:600;}
+.fin-date{background:#1e1e1e;border:1.5px solid rgba(201,168,76,.2);border-radius:7px;padding:8px 10px;font-size:12px;color:#F5F0E8;font-family:inherit;outline:none;width:130px;}
+.fin-date:focus{border-color:#C9A84C;}
+.fin-period-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.fpp{padding:6px 12px;border-radius:100px;border:1px solid rgba(201,168,76,.15);color:#A89B7E;font-size:11px;font-weight:600;background:none;font-family:inherit;cursor:pointer;}
+.fpp.on{background:#C9A84C;color:#000;border-color:#C9A84C;}
+.fin-export{display:flex;gap:6px;margin-left:auto;}
+.exp-btn{padding:8px 14px;border-radius:7px;border:1px solid rgba(201,168,76,.2);background:#161616;color:#C9A84C;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.exp-btn:active{background:rgba(201,168,76,.1);}
+
+/* ── NOTIFICAÇÃO SONORA ── */
+.notif-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(201,168,76,.06);border-bottom:1px solid rgba(201,168,76,.1);}
+.notif-bar-l{font-size:12px;color:#A89B7E;}
+.notif-bar-r{display:flex;gap:8px;align-items:center;}
+.ntoggle{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:#A89B7E;}
+.ntoggle-track{width:32px;height:18px;border-radius:9px;background:#2e2e2e;position:relative;transition:background .2s;flex-shrink:0;}
+.ntoggle-track.on{background:#C9A84C;}
+.ntoggle-thumb{width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform .2s;}
+.ntoggle-track.on .ntoggle-thumb{transform:translateX(14px);}
+
+/* ── QR CODE PAGE ── */
+.qr-wrap{padding:14px;}
+.qr-hero{background:#111;border:1px solid rgba(201,168,76,.1);border-radius:12px;padding:16px;margin-bottom:14px;}
+.qr-hero h2{font-size:17px;font-weight:800;margin-bottom:3px;}.qr-hero p{font-size:12px;color:#A89B7E;}
+.qr-gen-box{background:#161616;border:1px solid rgba(201,168,76,.1);border-radius:12px;padding:16px;margin-bottom:14px;}
+.qr-gen-box label{font-size:11px;color:#A89B7E;display:block;margin-bottom:6px;font-weight:600;}
+.qr-gen-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.qr-input{background:#1e1e1e;border:1.5px solid rgba(201,168,76,.2);border-radius:7px;padding:10px 12px;font-size:13px;color:#F5F0E8;font-family:inherit;outline:none;flex:1;min-width:120px;}
+.qr-input:focus{border-color:#C9A84C;}
+.qr-add-btn{padding:10px 18px;background:#C9A84C;border:none;border-radius:7px;color:#000;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;flex-shrink:0;}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+.qr-card{background:#111;border:1px solid rgba(201,168,76,.1);border-radius:12px;padding:14px;text-align:center;}
+.qr-card-label{font-size:13px;font-weight:700;margin-bottom:10px;color:#F5F0E8;}
+.qr-card canvas{border-radius:8px;background:#fff;padding:6px;}
+.qr-card-url{font-size:9px;color:#4a3e2e;margin-top:8px;word-break:break-all;}
+.qr-actions{display:flex;gap:6px;margin-top:10px;justify-content:center;}
+.qr-btn{padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;font-family:inherit;cursor:pointer;}
+.qr-btn.dl{background:#C9A84C;border:none;color:#000;}
+.qr-btn.rm{background:#161616;border:1px solid rgba(201,168,76,.15);color:#A89B7E;}
+.qr-print-all{width:100%;padding:12px;background:#161616;border:1px solid rgba(201,168,76,.2);border-radius:8px;color:#C9A84C;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-bottom:14px;}
+.qr-print-all:active{background:rgba(201,168,76,.1);}
 .bni{flex:1;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#4a3e2e;background:none;border:none;font-family:inherit;cursor:pointer;position:relative;}
 .bni.on{color:#C9A84C;}
 .bni-icon{width:22px;height:22px;}.bni-icon svg{width:22px;height:22px;fill:currentColor;}
@@ -217,6 +258,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
       <button class="dnt on" id="dnt-coz" onclick="goPage('cozinha')">Cozinha</button>
       <button class="dnt" id="dnt-ed" onclick="goPage('cardapio')">Cardapio</button>
       <button class="dnt" id="dnt-fin" onclick="goPage('financeiro')">Financeiro</button>
+      <button class="dnt" id="dnt-qr" onclick="goPage('qr')">QR Code</button>
     </div>
     <div class="tb-r">
       <span class="clock" id="clock">--:--</span>
@@ -230,6 +272,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 
   <!-- COZINHA -->
   <div class="page on" id="p-cozinha">
+    <!-- Barra de notificação sonora -->
+    <div class="notif-bar no-print" id="notif-bar">
+      <span class="notif-bar-l" id="notif-status">Som de alerta ativo</span>
+      <div class="notif-bar-r">
+        <div class="ntoggle" onclick="toggleSound()">
+          <div class="ntoggle-track on" id="sound-track"><div class="ntoggle-thumb"></div></div>
+          <span id="sound-lbl">Som</span>
+        </div>
+        <div class="ntoggle" onclick="togglePushNotif()">
+          <div class="ntoggle-track" id="push-track"><div class="ntoggle-thumb"></div></div>
+          <span id="push-lbl">Notificacao</span>
+        </div>
+      </div>
+    </div>
     <div class="coz-head no-print">
       <div><h1>Pedidos ao Vivo</h1><p id="coz-sub">Conectando...</p></div>
       <div class="cstats">
@@ -262,13 +318,66 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
   <!-- FINANCEIRO -->
   <div class="page" id="p-financeiro">
     <div class="fin-wrap">
-      <div class="fin-hero"><h2>Financeiro</h2><p>Faturamento e pedidos em tempo real.</p></div>
+      <div class="fin-hero"><h2>Financeiro</h2><p>Faturamento e pedidos — filtre por periodo e exporte.</p></div>
+
+      <!-- Toolbar período -->
+      <div class="fin-toolbar">
+        <div class="fin-period-pills">
+          <button class="fpp on" data-period="today" onclick="setPeriod('today',this)">Hoje</button>
+          <button class="fpp" data-period="week" onclick="setPeriod('week',this)">7 dias</button>
+          <button class="fpp" data-period="month" onclick="setPeriod('month',this)">30 dias</button>
+          <button class="fpp" data-period="custom" onclick="setPeriod('custom',this)">Personalizado</button>
+        </div>
+        <div class="fin-export">
+          <button class="exp-btn" onclick="exportCSV()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            CSV
+          </button>
+          <button class="exp-btn" onclick="exportPDF()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Datas personalizadas (oculto por padrão) -->
+      <div id="custom-dates" style="display:none;margin-bottom:14px;display:none;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <div><label style="font-size:11px;color:#A89B7E;display:block;margin-bottom:4px;">De</label><input type="date" class="fin-date" id="date-from"></div>
+          <div><label style="font-size:11px;color:#A89B7E;display:block;margin-bottom:4px;">Ate</label><input type="date" class="fin-date" id="date-to"></div>
+          <button class="qr-add-btn" style="margin-top:18px;" onclick="applyCustomPeriod()">Filtrar</button>
+        </div>
+      </div>
+
       <div class="fcards" id="fcards"></div>
       <div class="fpills" id="fpills"></div>
       <div class="ftable">
         <div class="fth"><span>#</span><span>Quarto</span><span>Itens</span><span>Total</span><span>Status</span></div>
         <div id="frows"><div class="loading"><div class="spinner spin"></div></div></div>
       </div>
+    </div>
+  </div>
+
+  <!-- QR CODE -->
+  <div class="page" id="p-qr">
+    <div class="qr-wrap">
+      <div class="qr-hero"><h2>QR Codes</h2><p>Gere um QR por mesa ou quarto. O cliente escaneia e ja abre o cardapio com o numero preenchido.</p></div>
+
+      <div class="qr-gen-box">
+        <label>Adicionar mesa / quarto</label>
+        <div class="qr-gen-row">
+          <input class="qr-input" id="qr-label-in" type="text" placeholder="Ex: Mesa 5, Quarto 101...">
+          <input class="qr-input" id="qr-num-in" type="text" placeholder="Numero (ex: 5, 101)" style="max-width:140px;">
+          <button class="qr-add-btn" onclick="addQR()">Gerar QR</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="fpp" onclick="bulkQR('Mesa',1,10)">Gerar Mesas 1-10</button>
+          <button class="fpp" onclick="bulkQR('Quarto',100,110)">Gerar Quartos 100-110</button>
+        </div>
+      </div>
+
+      <button class="qr-print-all" onclick="printAllQR()" id="qr-print-btn" style="display:none">Imprimir todos os QR Codes</button>
+      <div class="qr-grid" id="qr-grid"></div>
     </div>
   </div>
 
@@ -285,6 +394,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
     <button class="bni" id="bn-fin" onclick="goPage('financeiro')">
       <span class="bni-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></span>
       <span class="bni-lbl">Financeiro</span>
+    </button>
+    <button class="bni" id="bn-qr" onclick="goPage('qr')">
+      <span class="bni-icon"><svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zM13 13h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm-4 4h2v2h-2zm2 2h2v2h-2zm2-4h2v4h-2z"/></svg></span>
+      <span class="bni-lbl">QR Code</span>
     </button>
   </div>
 </div>
@@ -405,17 +518,18 @@ function doLogout(){loggedIn=false;document.getElementById('app').style.display=
 
 /* NAV */
 function goPage(pg){
-  var pages=['cozinha','cardapio','financeiro'];
+  var pages=['cozinha','cardapio','financeiro','qr'];
   for(var i=0;i<pages.length;i++){
     var pid=pages[i];
     document.getElementById('p-'+pid).className='page'+(pid===pg?' on':'');
-    var bmap={cozinha:'bn-coz',cardapio:'bn-ed',financeiro:'bn-fin'};
-    var dmap={cozinha:'dnt-coz',cardapio:'dnt-ed',financeiro:'dnt-fin'};
+    var bmap={cozinha:'bn-coz',cardapio:'bn-ed',financeiro:'bn-fin',qr:'bn-qr'};
+    var dmap={cozinha:'dnt-coz',cardapio:'dnt-ed',financeiro:'dnt-fin',qr:'dnt-qr'};
     var bn=document.getElementById(bmap[pid]);if(bn)bn.className='bni'+(pid===pg?' on':'');
     var dn=document.getElementById(dmap[pid]);if(dn)dn.className='dnt'+(pid===pg?' on':'');
   }
   if(pg==='cardapio'){loadMenuItems().then(renderEditor);}
   if(pg==='financeiro'){loadOrders().then(renderFin);}
+  if(pg==='qr'){renderQRGrid();}
   window.scrollTo(0,0);
 }
 
@@ -459,13 +573,76 @@ function renderTabs(){
   var bs=el.querySelectorAll('.ftab');
   for(var j=0;j<bs.length;j++){(function(btn,st){btn.onclick=function(){stFilter=st;renderTabs();renderOrders();};})(bs[j],bs[j].getAttribute('data-st'));}
 }
+/* ─── NOTIFICAÇÃO SONORA + PUSH ─── */
+var soundOn=true, pushOn=false;
+
+function toggleSound(){
+  soundOn=!soundOn;
+  var tr=document.getElementById('sound-track');
+  tr.classList.toggle('on',soundOn);
+  document.getElementById('sound-lbl').textContent='Som';
+  document.getElementById('notif-status').textContent=soundOn?'Som de alerta ativo':'Som desligado';
+  if(soundOn) beep(); /* toca para confirmar */
+}
+
+function togglePushNotif(){
+  if(!('Notification' in window)){toast('warn','Navegador nao suporta notificacoes push');return;}
+  if(Notification.permission==='denied'){toast('err','Notificacoes bloqueadas — libere nas configuracoes do navegador');return;}
+  if(!pushOn){
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){
+        pushOn=true;
+        var tr=document.getElementById('push-track');tr.classList.add('on');
+        document.getElementById('push-lbl').textContent='Notificacao';
+        toast('ok','Notificacoes de pedido ativadas');
+        new Notification('Peca Aqui — Cozinha',{body:'Notificacoes ativadas! Voce sera avisado de novos pedidos.',icon:''});
+      } else {
+        toast('err','Permissao negada para notificacoes');
+      }
+    });
+  } else {
+    pushOn=false;
+    var tr2=document.getElementById('push-track');tr2.classList.remove('on');
+    toast('','Notificacoes desativadas');
+  }
+}
+
+function beep(){
+  if(!soundOn)return;
+  try{
+    var ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [[660,0],[880,.2],[1100,.4],[880,.6]].forEach(function(pr){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=pr[0];o.connect(g);g.connect(ctx.destination);
+      var t=ctx.currentTime+pr[1];
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.05);
+      g.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.start(t);o.stop(t+.2);
+    });
+  }catch(e){}
+}
+
+function sendPushNotif(order){
+  if(!pushOn||Notification.permission!=='granted')return;
+  try{
+    new Notification('Novo pedido! #'+order.order_code,{
+      body:'Quarto/Mesa '+order.room+' — '+fmt(order.total),
+      icon:'',tag:'order-'+order.id,renotify:true
+    });
+  }catch(e){}
+}
+
 function alertNew(){
   var fresh=orders.filter(function(o){return o.status==='pending'&&!knownIds[o.id];});
   if(!fresh.length)return;
-  for(var i=0;i<fresh.length;i++){knownIds[fresh[i].id]=true;toast('warn','Novo pedido! #'+fresh[i].order_code+' — Quarto '+fresh[i].room);beep();}
+  for(var i=0;i<fresh.length;i++){
+    knownIds[fresh[i].id]=true;
+    toast('warn','Novo pedido! #'+fresh[i].order_code+' — Quarto '+fresh[i].room);
+    beep();
+    sendPushNotif(fresh[i]);
+  }
   updateBadge();
 }
-function beep(){try{var ctx=new(window.AudioContext||window.webkitAudioContext)();[[880,0],[1100,.18],[880,.36]].forEach(function(pr){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=pr[0];o.connect(g);g.connect(ctx.destination);var t=ctx.currentTime+pr[1];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.start(t);o.stop(t+.2);});}catch(e){}}
 function updateBadge(){
   var p=orders.filter(function(o){return o.status==='pending';}).length;
   var bell=document.getElementById('bell'),bn=document.getElementById('bn-badge');
@@ -791,14 +968,43 @@ function saveItem(){
   }
 }
 
-/* FINANCEIRO */
+/* ─── FINANCEIRO COM PERÍODO ─── */
+var finPeriod='today', finFromDate=null, finToDate=null;
+
+function setPeriod(p,btn){
+  finPeriod=p;
+  document.querySelectorAll('.fpp').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  var cd=document.getElementById('custom-dates');
+  if(cd) cd.style.display=p==='custom'?'flex':'none';
+  if(p!=='custom') renderFin();
+}
+function applyCustomPeriod(){
+  finFromDate=document.getElementById('date-from').value;
+  finToDate=document.getElementById('date-to').value;
+  if(!finFromDate||!finToDate){toast('err','Selecione as duas datas');return;}
+  renderFin();
+}
+function getFilteredOrders(){
+  var now=new Date();
+  return orders.filter(function(o){
+    var d=new Date(o.created_at);
+    if(finPeriod==='today') return d.toDateString()===now.toDateString();
+    if(finPeriod==='week'){var w=new Date(now);w.setDate(w.getDate()-7);return d>=w;}
+    if(finPeriod==='month'){var m=new Date(now);m.setDate(m.getDate()-30);return d>=m;}
+    if(finPeriod==='custom'&&finFromDate&&finToDate){var f=new Date(finFromDate),t=new Date(finToDate);t.setHours(23,59,59);return d>=f&&d<=t;}
+    return true;
+  });
+}
 function renderFin(){
-  var done=orders.filter(function(o){return o.status==='done';});
+  var filtered=getFilteredOrders();
+  var done=filtered.filter(function(o){return o.status==='done';});
   var totR=done.reduce(function(s,o){return s+parseFloat(o.total||0);},0);
-  var pend=orders.filter(function(o){return o.status==='pending';}).length;
-  var tick=orders.length?orders.reduce(function(s,o){return s+parseFloat(o.total||0);},0)/orders.length:0;
+  var pend=filtered.filter(function(o){return o.status==='pending';}).length;
+  var tick=filtered.length?filtered.reduce(function(s,o){return s+parseFloat(o.total||0);},0)/filtered.length:0;
+  var lbl={today:'Hoje',week:'7 dias',month:'30 dias',custom:'Periodo'}[finPeriod]||'';
   document.getElementById('fcards').innerHTML=
-    '<div class="fcard"><div class="fcard-l">Total Pedidos</div><div class="fcard-v">'+orders.length+'</div><div class="fcard-s">Todos</div></div>'+
+    '<div class="fcard"><div class="fcard-l">Pedidos ('+lbl+')</div><div class="fcard-v">'+filtered.length+'</div><div class="fcard-s">No periodo</div></div>'+
     '<div class="fcard"><div class="fcard-l">Faturamento</div><div class="fcard-v">'+fmt(totR)+'</div><div class="fcard-s">Entregues</div></div>'+
     '<div class="fcard"><div class="fcard-l">Em aberto</div><div class="fcard-v" style="color:#E76F51">'+pend+'</div><div class="fcard-s">Aguardando</div></div>'+
     '<div class="fcard"><div class="fcard-l">Ticket medio</div><div class="fcard-v">'+fmt(tick)+'</div><div class="fcard-s">Por pedido</div></div>';
@@ -806,19 +1012,133 @@ function renderFin(){
   var ph='';for(var i=0;i<sts.length;i++){var s=sts[i];ph+='<button class="fpill'+(finFilter===s?' on':'')+'" data-fs="'+s+'">'+slb[s]+'</button>';}
   document.getElementById('fpills').innerHTML=ph;
   var pbs=document.getElementById('fpills').querySelectorAll('.fpill');
-  for(var j=0;j<pbs.length;j++){(function(btn,fs){btn.onclick=function(){finFilter=fs;var all=document.querySelectorAll('.fpill');for(var x=0;x<all.length;x++)all[x].className='fpill';btn.className='fpill on';renderFinRows();};})(pbs[j],pbs[j].getAttribute('data-fs'));}
+  for(var j=0;j<pbs.length;j++){(function(btn,fs){btn.onclick=function(){finFilter=fs;document.querySelectorAll('.fpill').forEach(function(b){b.className='fpill';});btn.className='fpill on';renderFinRows();};})(pbs[j],pbs[j].getAttribute('data-fs'));}
   renderFinRows();
 }
 function renderFinRows(){
-  var list=finFilter==='all'?orders:orders.filter(function(o){return o.status===finFilter;});
+  var filtered=getFilteredOrders();
+  var list=finFilter==='all'?filtered:filtered.filter(function(o){return o.status===finFilter;});
   list=list.slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
-  if(!list.length){document.getElementById('frows').innerHTML='<div class="empty" style="padding:24px;"><div class="empty-txt">Nenhum pedido.</div></div>';return;}
+  if(!list.length){document.getElementById('frows').innerHTML='<div class="empty" style="padding:24px;"><div class="empty-txt">Nenhum pedido neste filtro.</div></div>';return;}
   var html='';
   for(var i=0;i<list.length;i++){
     var o=list[i];var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
     html+='<div class="ftr"><span style="font-weight:800;color:#C9A84C">#'+o.order_code+'</span><span>'+o.room+'</span><span style="color:#A89B7E;font-size:11px">'+its.map(function(i){return i.qty+'x '+i.name;}).join(', ')+'</span><span style="font-weight:700">'+fmt(o.total)+'</span><span><span class="fst '+ST_CLS[o.status]+'">'+ST_L[o.status]+'</span></span></div>';
   }
   document.getElementById('frows').innerHTML=html;
+}
+
+/* ─── EXPORT CSV ─── */
+function exportCSV(){
+  var list=getFilteredOrders().slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
+  if(!list.length){toast('err','Nenhum pedido no periodo');return;}
+  var rows=['Pedido,Quarto,Tipo,Itens,Total,Status,Data'];
+  list.forEach(function(o){
+    var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+    rows.push(['#'+o.order_code,o.room,(o.mode==='delivery'?'Entrega':'Retirada'),'"'+its.map(function(i){return i.qty+'x '+i.name;}).join(' | ')+'"',parseFloat(o.total).toFixed(2).replace('.',','),ST_L[o.status],fmtDt(o.created_at)].join(','));
+  });
+  var blob=new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8;'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pedidos-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  toast('ok','CSV exportado');
+}
+
+/* ─── EXPORT PDF ─── */
+function exportPDF(){
+  var list=getFilteredOrders().slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
+  if(!list.length){toast('err','Nenhum pedido no periodo');return;}
+  var totalGeral=list.reduce(function(s,o){return s+parseFloat(o.total||0);},0);
+  var rows='';
+  list.forEach(function(o){
+    var its=Array.isArray(o.items)?o.items:JSON.parse(o.items||'[]');
+    rows+='<tr><td>#'+o.order_code+'</td><td>'+o.room+'</td><td>'+(o.mode==='delivery'?'Entrega':'Retirada')+'</td><td style="font-size:10px;">'+its.map(function(i){return i.qty+'x '+i.name;}).join(', ')+'</td><td>'+fmt(o.total)+'</td><td>'+ST_L[o.status]+'</td><td style="font-size:10px;">'+fmtDt(o.created_at)+'</td></tr>';
+  });
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;font-size:12px;padding:20px;}h1{font-size:16px;margin-bottom:4px;}.sub{color:#666;font-size:10px;margin-bottom:14px;}table{width:100%;border-collapse:collapse;}th{background:#f5f5f5;border:1px solid #ddd;padding:6px 8px;text-align:left;font-size:10px;}td{border:1px solid #eee;padding:5px 8px;}tr:nth-child(even){background:#fafafa;}.tot{text-align:right;font-size:14px;font-weight:bold;margin-top:10px;}</style></head><body>'+
+    '<h1>'+HOTEL_NAME+' — Relatorio de Pedidos</h1><div class="sub">Gerado em '+fmtDt(new Date())+' | '+list.length+' pedidos</div>'+
+    '<table><thead><tr><th>#</th><th>Quarto</th><th>Tipo</th><th>Itens</th><th>Total</th><th>Status</th><th>Data</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="tot">TOTAL GERAL: '+fmt(totalGeral)+'</div></body></html>';
+  var pw=window.open('','_blank');if(!pw){toast('err','Permita popups');return;}
+  pw.document.open();pw.document.write(html);pw.document.close();
+  setTimeout(function(){pw.focus();pw.print();setTimeout(function(){try{pw.close();}catch(e){}},3000);},600);
+  toast('ok','PDF gerado');
+}
+
+/* ─── QR CODE ─── */
+var qrList=[];
+function loadQRLib(cb){
+  if(window.QRCode){cb();return;}
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  s.onload=cb;s.onerror=function(){toast('err','Erro ao carregar biblioteca QR');};
+  document.head.appendChild(s);
+}
+function getCardapioURL(num){
+  var base=window.location.href;
+  base=base.replace('painel-cozinha.html','cardapio-cliente.html').split('?')[0];
+  return base+'?quarto='+encodeURIComponent(num);
+}
+function addQR(){
+  var label=document.getElementById('qr-label-in').value.trim();
+  var num=document.getElementById('qr-num-in').value.trim();
+  if(!label||!num){toast('err','Preencha o nome e o numero');return;}
+  qrList.push({label:label,num:num,id:Date.now()});
+  document.getElementById('qr-label-in').value='';
+  document.getElementById('qr-num-in').value='';
+  renderQRGrid();
+}
+function bulkQR(prefix,from,to){
+  for(var i=from;i<=to;i++) qrList.push({label:prefix+' '+i,num:String(i),id:Date.now()+i});
+  renderQRGrid();toast('ok',(to-from+1)+' QR Codes gerados');
+}
+function removeQR(id){
+  qrList=qrList.filter(function(q){return q.id!==id;});renderQRGrid();
+}
+function renderQRGrid(){
+  var grid=document.getElementById('qr-grid');
+  var printBtn=document.getElementById('qr-print-btn');
+  if(printBtn) printBtn.style.display=qrList.length?'block':'none';
+  if(!qrList.length){grid.innerHTML='<div class="empty"><div class="empty-txt">Nenhum QR gerado ainda.<br>Adicione mesas ou quartos acima.</div></div>';return;}
+  grid.innerHTML=qrList.map(function(q){
+    return '<div class="qr-card" id="qrc-'+q.id+'">'+
+      '<div class="qr-card-label">'+q.label+'</div>'+
+      '<div id="qr-canvas-'+q.id+'"></div>'+
+      '<div class="qr-card-url">'+getCardapioURL(q.num)+'</div>'+
+      '<div class="qr-actions">'+
+        '<button class="qr-btn dl" onclick="downloadQR('+q.id+',\''+q.label.replace(/'/g,'')+'\')" >Baixar</button>'+
+        '<button class="qr-btn rm" onclick="removeQR('+q.id+')">Remover</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  loadQRLib(function(){
+    qrList.forEach(function(q){
+      var el=document.getElementById('qr-canvas-'+q.id);
+      if(!el||el.querySelector('canvas')) return;
+      try{new QRCode(el,{text:getCardapioURL(q.num),width:140,height:140,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+      catch(e){}
+    });
+  });
+}
+function downloadQR(id,label){
+  var el=document.getElementById('qr-canvas-'+id);if(!el)return;
+  var canvas=el.querySelector('canvas');if(!canvas){toast('err','QR ainda carregando');return;}
+  var a=document.createElement('a');a.href=canvas.toDataURL('image/png');
+  a.download='qr-'+label.replace(/\s+/g,'-')+'.png';a.click();
+  toast('ok','QR baixado: '+label);
+}
+function printAllQR(){
+  if(!qrList.length)return;
+  loadQRLib(function(){
+    var items='';
+    qrList.forEach(function(q){
+      var el=document.getElementById('qr-canvas-'+q.id);
+      var img='';if(el){var c=el.querySelector('canvas');if(c)img=c.toDataURL('image/png');}
+      items+='<div class="qi">'+(img?'<img src="'+img+'" width="130" height="130">':'<div style="width:130px;height:130px;border:1px solid #ccc;display:inline-block;"></div>')+'<div class="ql">'+q.label+'</div><div class="qu">'+getCardapioURL(q.num)+'</div></div>';
+    });
+    var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4;margin:10mm;}body{font-family:Arial,sans-serif;margin:0;}h1{font-size:13px;text-align:center;margin-bottom:10px;}.grid{display:flex;flex-wrap:wrap;gap:10px;}.qi{text-align:center;width:155px;border:1px solid #eee;border-radius:8px;padding:8px;}.qi img{display:block;margin:0 auto;}.ql{font-size:12px;font-weight:bold;margin-top:6px;}.qu{font-size:7px;color:#999;margin-top:3px;word-break:break-all;}</style></head><body>'+
+      '<h1>'+HOTEL_NAME+' — QR Codes</h1><div class="grid">'+items+'</div></body></html>';
+    var pw=window.open('','_blank');if(!pw){toast('err','Permita popups');return;}
+    pw.document.open();pw.document.write(html);pw.document.close();
+    setTimeout(function(){pw.focus();pw.print();setTimeout(function(){try{pw.close();}catch(e){}},3000);},800);
+  });
 }
 
 /* TOASTS */
